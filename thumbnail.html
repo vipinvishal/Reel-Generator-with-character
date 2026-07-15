@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #14121b;
+        --bg-2: #1d1a26;
+        --ink: #f5f2ec;
+        --accent: #f0502e;
+        --branch: #5b8def;
+        --muted: #8a8596;
+        --ok: #4ec9a5;
+        --warn: #ffb454;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--bg); }
+      .wrap {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        background:
+          radial-gradient(circle at 88% 18%, rgba(240,80,46,0.28), transparent 45%),
+          radial-gradient(circle at 10% 95%, rgba(91,141,239,0.16), transparent 40%),
+          var(--bg);
+        overflow: hidden;
+      }
+      .grain {
+        position: absolute; inset: 0; pointer-events: none; z-index: 5; opacity: 0.14;
+        background-image:
+          radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1.2px),
+          radial-gradient(rgba(0,0,0,0.18) 1px, transparent 1.2px);
+        background-size: 3px 3px, 5px 5px;
+        mix-blend-mode: overlay;
+      }
+      .vignette {
+        position: absolute; inset: 0; pointer-events: none; z-index: 4;
+        background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.55) 100%);
+      }
+      .left {
+        position: absolute; left: 70px; top: 0; height: 720px; width: 720px;
+        display: flex; flex-direction: column; justify-content: center; gap: 14px; z-index: 6;
+      }
+      .kick {
+        font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 28px;
+        letter-spacing: 0.34em; text-transform: uppercase; color: var(--accent);
+      }
+      .title {
+        font-family: "Space Grotesk", sans-serif; font-weight: 700; line-height: 0.92;
+        letter-spacing: -0.02em; color: var(--ink); font-size: 170px;
+      }
+      .title .o { color: var(--accent); }
+      .rule { width: 200px; height: 8px; background: var(--accent); border-radius: 4px; margin: 14px 0 6px; }
+      .sub {
+        font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 44px; color: var(--ink);
+      }
+      .sub .dim { color: var(--muted); }
+      .badge {
+        font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 30px;
+        color: var(--bg); background: var(--accent); padding: 12px 26px; border-radius: 10px;
+        display: inline-block; align-self: flex-start; margin-top: 22px; letter-spacing: 0.04em;
+      }
+      .right {
+        position: absolute; right: 60px; top: 50%; transform: translateY(-50%);
+        width: 420px; display: flex; flex-direction: column; align-items: center; gap: 18px; z-index: 6;
+      }
+      .panel {
+        width: 420px; background: rgba(29,26,38,0.7); border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 18px; padding: 26px 24px 20px;
+      }
+      .tag {
+        font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 22px;
+        letter-spacing: 0.08em; display: inline-block; padding: 6px 14px; border-radius: 999px; margin-bottom: 8px;
+      }
+      .arrow {
+        font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 70px; color: var(--accent);
+        line-height: 0.6;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="vignette"></div>
+      <div class="grain"></div>
+
+      <div class="left">
+        <div class="kick">Git • in 60 seconds</div>
+        <div class="title">GIT<br /><span class="o">REBASE</span></div>
+        <div class="rule"></div>
+        <div class="sub">Messy history? <span class="dim">→</span> Make it <span class="o" style="color:var(--accent);font-weight:700;">clean.</span></div>
+        <div class="badge">EXPLAINED</div>
+      </div>
+
+      <div class="right">
+        <div class="panel">
+          <span class="tag" style="background:rgba(255,180,84,0.16);color:var(--warn);border:1px solid rgba(255,180,84,0.4);">BEFORE</span>
+          <svg viewBox="0 0 372 130" width="372" height="130">
+            <path d="M16,70 L356,70" stroke="#5b8def" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M90,70 C130,70 130,24 170,24 C210,24 210,70 250,70" stroke="#ffb454" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M200,70 C240,70 240,112 280,112" stroke="#f0502e" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <circle cx="16" cy="70" r="11" fill="#5b8def"/>
+            <circle cx="90" cy="70" r="11" fill="#5b8def"/>
+            <circle cx="170" cy="24" r="10" fill="#ffb454"/>
+            <circle cx="250" cy="70" r="12" fill="#f5f2ec"/>
+            <circle cx="280" cy="112" r="10" fill="#f0502e"/>
+            <circle cx="356" cy="70" r="11" fill="#5b8def"/>
+          </svg>
+        </div>
+        <div class="arrow">▼</div>
+        <div class="panel">
+          <span class="tag" style="background:rgba(78,201,165,0.15);color:var(--ok);border:1px solid rgba(78,201,165,0.4);">AFTER</span>
+          <svg viewBox="0 0 372 90" width="372" height="90">
+            <path d="M16,45 L356,45" stroke="#5b8def" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <circle cx="16" cy="45" r="12" fill="#5b8def"/>
+            <circle cx="84" cy="45" r="12" fill="#5b8def"/>
+            <circle cx="152" cy="45" r="12" fill="#5b8def"/>
+            <circle cx="220" cy="45" r="12" fill="#f0502e"/>
+            <circle cx="288" cy="45" r="12" fill="#f0502e"/>
+            <circle cx="356" cy="45" r="12" fill="#f0502e"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

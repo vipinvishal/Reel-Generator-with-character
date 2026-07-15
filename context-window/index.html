@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@hyperframes/core/dist/hyperframe.runtime.iife.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@hyperframes/shader-transitions/dist/index.global.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0c10;
+        --bg-2: #16181f;
+        --ink: #f3f5ee;
+        --violet: #8b7bff;
+        --violet-soft: #b3a8ff;
+        --lime: #c6f24e;
+        --amber: #ffb454;
+        --red: #ff3b3b;
+        --muted: #8990a0;
+        --violet-dim: #221d44;
+        --font-display: "Space Grotesk", sans-serif;
+        --font-data: "JetBrains Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--ink); }
+
+      .scene { position: absolute; top: 0; left: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      .scene-content {
+        width: 100%; height: 100%; padding: 230px 90px 410px;
+        display: flex; flex-direction: column; justify-content: center; align-items: center;
+        text-align: center; gap: 34px; box-sizing: border-box; position: relative; z-index: 1;
+      }
+
+      .display { font-family: var(--font-display); font-weight: 700; line-height: 1.04; letter-spacing: -0.02em; }
+      .body-text { font-family: var(--font-display); font-weight: 300; line-height: 1.38; color: var(--muted); }
+      .data-text { font-family: var(--font-data); font-weight: 500; font-variant-numeric: tabular-nums; }
+      .kicker { font-family: var(--font-data); font-weight: 700; font-size: 30px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--violet); }
+
+      .grain { position: absolute; inset: 0; pointer-events: none; z-index: 50; opacity: 0.15; mix-blend-mode: overlay;
+        background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1.2px), radial-gradient(rgba(0,0,0,0.18) 1px, transparent 1.2px);
+        background-size: 3px 3px, 5px 5px; background-position: 0 0, 1px 2px; }
+      .vignette { position: absolute; inset: 0; pointer-events: none; z-index: 49; background: radial-gradient(ellipse at center, transparent 46%, rgba(0,0,0,0.62) 100%); }
+      .glow { position: absolute; border-radius: 50%; filter: blur(130px); pointer-events: none; z-index: 0; }
+
+      #progress { position: absolute; top: 0; left: 0; height: 8px; width: 100%; background: var(--lime); transform-origin: left center; transform: scaleX(0); z-index: 60; }
+      #hud { position: absolute; top: 60px; left: 70px; font-family: var(--font-data); font-weight: 700; font-size: 24px; letter-spacing: 0.18em; color: var(--muted); z-index: 60; }
+
+      /* context box */
+      .ctx-box { width: 560px; border: 3px solid var(--violet); border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: rgba(34,29,68,0.25); }
+      .seg { border-radius: 12px; padding: 20px 22px; font-family: var(--font-data); font-weight: 600; font-size: 30px; text-align: left; color: var(--bg); display: flex; justify-content: space-between; }
+
+      .pill { font-family: var(--font-display); font-weight: 600; font-size: 40px; background: var(--bg-2); border: 1px solid rgba(255,255,255,0.12); color: var(--ink); padding: 22px 34px; border-radius: 16px; display: flex; align-items: center; gap: 12px; }
+      .follow-btn { font-family: var(--font-display); font-weight: 700; font-size: 52px; color: var(--bg); background: var(--lime); padding: 30px 70px; border-radius: 20px; box-shadow: 0 16px 50px rgba(198,242,78,0.4); }
+      .chip { font-family: var(--font-data); font-weight: 600; font-size: 34px; background: var(--bg-2); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 18px 24px; color: var(--ink); }
+    </style>
+  </head>
+  <body>
+    <div id="main" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="47">
+      <audio id="bg-music" src="music.wav" data-start="0" data-duration="47" data-track-index="1" data-volume="0.6"></audio>
+
+      <div id="progress"></div>
+      <div id="hud">LLM · CONTEXT</div>
+
+      <!-- S1 HOOK -->
+      <div class="scene clip" id="s1" data-start="0" data-duration="3" data-track-index="0">
+        <div class="glow" id="s1-glow" style="width:780px;height:780px;background:var(--violet-dim);top:-150px;right:-160px;opacity:0.6;"></div>
+        <div class="grain"></div><div class="vignette"></div>
+        <div class="scene-content" style="gap:34px;">
+          <div id="s1-hook" class="display" style="font-size:120px;line-height:0.92;">Why does AI<br /><span style="color:var(--violet);">forget</span>? 🧠</div>
+          <div id="s1-sub" class="body-text" style="font-size:48px;color:var(--ink);">It's not a bug. 👇</div>
+        </div>
+      </div>
+
+      <!-- S2 REVEAL (anchor) -->
+      <div class="scene clip" id="s2" data-start="3" data-duration="3.5" data-track-index="0" style="opacity:0;">
+        <div class="glow" id="s2-glow" style="width:820px;height:820px;background:var(--violet-dim);top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.6;"></div>
+        <div class="grain"></div><div class="vignette"></div>
+        <div class="scene-content" style="gap:24px;">
+          <div class="body-text" id="s2-pre" style="font-size:46px;color:var(--ink);">It hit its limit:</div>
+          <h1 id="s2-title" class="display" style="font-size:130px;color:var(--violet);line-height:0.92;">the context<br />window</h1>
+        </div>
+      </div>
+
+      <!-- S3 WHAT IT IS (anchor) -->
+      <div class="scene clip" id="s3" data-start="6.5" data-duration="5" data-track-index="0" style="opacity:0;">
+        <div class="glow" id="s3-glow" style="width:760px;height:760px;background:var(--violet-dim);top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.5;"></div>
+        <div class="grain"></div><div class="vignette"></div>
+        <div class="scene-content" style="gap:30px;">
+          <div class="kicker" id="s3-kick">what it is</div>
+          <h2 class="display" id="s3-title" style="font-size:78px;">The model's <span style="color:var(--lime);">working memory.</span></h2>
+          <p class="body-text" id="s3-sub" style="font-size:46px;color:var(--ink);">All it can "see" at once — measured in <span style="color:var(--violet);font-weight:500;">tokens</span>.</p>
+        </div>
+      </div>
+
+      <!-- S4 WHAT COUNTS (box) -->
+      <div class="scene clip" id="s4" data-start="11.5" data-duration="5.5" data-track-index="0" style="visibility:hidden;">
+        <div class="glow" style="width:680px;height:680px;background:var(--violet-dim);top:-150px;left:-120px;opacity:0.45;"></div>
+        <div class="grain"></div><div class="vignette"></div>
+        <div class="scene-content" style="gap:24px;">
+          <div class="kicker" id="s4-kick">it all shares ONE budget</div>
+          <div class="ctx-box" id="s4-box">
+            <div class="seg s4-seg" style="background:var(--violet);">system prompt <span>▮</span></div>
+            <div class="seg s4-seg" style="background:var(--violet-soft);">chat history <span>▮▮</span></div>
+            <div class="seg s4-seg" style="background:var(--amber);">your files (RAG) <span>▮▮▮</span></div>
+            <div class="seg s4-seg" style="background:#7fc4ff;">your question <span>▮</span></div>
+            <div class="seg s4-seg" style="background:var(--lime);">+ the answer <span>▮▮</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S5 TOKENS -->
+      <div class="scene clip" id="s5" data-start="17" data-duration="4" data-track-index="0" style="visibility:hidden;">
+        <div class="glow" style="width:700px;height:700px;background:var(--violet-dim);bottom:-180px;right:-120px;opacity:0.5;"></div>
+        <div class="grain"></div><div class="vignette"></div>
+        <div class="scene-content" style="gap:28px;">
+          <div class="kicker" id="s5-kick">quick math</div>
+          <h2 class="display" id="s5-title" style="font-size:96px;">1 token<br />≈ <span style="color:var(--lime);">¾ of a word.</span></h2>
+          <p class="body-text" id="s5-sub" style="font-size:40px;color:var(--ink);">Everything gets chopped into tokens.</p>
+        </div>
+      </div>
+
+      <!-- S6 OVERFLOW -->
+      <div class="scene clip" id="s6" data-start="21" data-duration="5" data-track-index="0" style="visibility:hidden;">
+        <div class="glow" id="s6-glow" style="width:760px;height:760px;background:#3a1414;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.5;"></div>
+        <div class="grain"></div><div class="vignette"></div>
+        <div class="scene-content" style="gap:26px;">
+          <div class="kicker" id="s6-kick" style="color:var(--red);">the catch</div>
+          <h2 class="display" id="s6-title" style="font-size:74px;">Go over the limit?</h2>
+          <div class="ctx-box" id="s6-box" style="border-color:var(--red);">
+            <div class="seg s6-drop" style="background:#5a4a4a;color:#cbb;">oldest messages ✕</div>
+            <div class="seg" style="background:var(--violet-soft);">recent chat</div>
+            <div class="seg" style="background:var(--lime);">your question</div>
+          </div>
+          <p class="body-text" id="s6-cap" style="font-size:42px;color:var(--ink);">The oldest stuff falls off — <span style="color:var(--red);font-weight:500;">that's the "forgetting."</span></p>
+        </div>
+      </div>
+
+      <!-- S7 SIZES (counter) -->
+      <div class="scene clip" id="s7" data-start="26" data-duration="6" data-track-index="0" style="visibility:hidden;">
+        <div class="glow" id="s7-glow" style="width:820px;height:820px;background:var(--violet-dim);top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.6;"></div>
+        <div class="grain"></div><div class="vignette"></div>
+        <div class="scene-content" style="gap:24px;">
+          <div class="kicker" id="s7-kick">how big?</div>
+          <div id="s7-count" class="data-text" style="font-size:170px;color:var(--lime);line-height:1;">4K</div>
+          <p class="body-text" id="s7-sub" style="font-size:44px;color:var(--ink);">tokens — and climbing fast.</p>
+          <p class="body-text" id="s7-note" style="font-size:34px;">Top models now hit <span style="color:var(--violet);font-weight:500;">1,000,000</span>.</p>
+        </div>
+      </div>
+
+      <!-- S8 BIGGER ISN'T FREE -->
+      <div class="scene clip" id="s8" data-start="32" data-duration="5" data-track-index="0" style="visibility:hidden;">
+        <div class="glow" style="width:700px;height:700px;background:#3a2e12;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.5;"></div>
+        <div class="grain"></div><div class="vignette"></div>
+        <div class="scene-content" style="gap:26px;">
+          <div class="kicker" id="s8-kick" style="color:var(--amber);">but bigger isn't free</div>
+          <div id="s8-cards" style="display:flex;gap:18px;justify-content:center;width:100%;">
+            <div class="chip s8-card">💸 costs more</div>
+            <div class="chip s8-card">🐌 slower</div>
+          </div>
+          <h2 class="display" id="s8-line" style="font-size:64px;margin-top:8px;">And it can get<br /><span style="color:var(--amber);">"lost in the middle."</span></h2>
+        </div>
+      </div>
+
+      <!-- S9 FIXES -->
+      <div class="scene clip" id="s9" data-start="37" data-duration="5" data-track-index="0" style="visibility:hidden;">
+        <div class="glow" style="width:700px;height:700px;background:var(--violet-dim);bottom:-180px;left:-120px;opacity:0.5;"></div>
+        <div class="grain"></div><div class="vignette"></div>
+        <div class="scene-content" style="gap:24px;">
+          <div class="kicker" id="s9-kick" style="color:var(--lime);">how to handle it</div>
+          <div class="chip s9-row" style="font-size:38px;width:560px;text-align:left;">🔎 RAG — fetch only what's needed</div>
+          <div class="chip s9-row" style="font-size:38px;width:560px;text-align:left;">🗜️ summarize / compact old turns</div>
+          <div class="chip s9-row" style="font-size:38px;width:560px;text-align:left;">✂️ trim history you don't need</div>
+        </div>
+      </div>
+
+      <!-- S10 CTA -->
+      <div class="scene clip" id="s10" data-start="42" data-duration="5" data-track-index="0" style="visibility:hidden;">
+        <div class="glow" id="s10-glow" style="width:820px;height:820px;background:var(--violet-dim);top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.55;"></div>
+        <div class="grain"></div><div class="vignette"></div>
+        <div class="scene-content" style="gap:38px;">
+          <h2 class="display" id="s10-title" style="font-size:84px;">Now you won't<br /><span style="color:var(--lime);">forget it. 🧠</span></h2>
+          <div class="follow-btn s10-act" id="s10-follow">+ Follow</div>
+          <div id="s10-pills" style="display:flex;gap:22px;justify-content:center;flex-wrap:wrap;">
+            <div class="pill s10-act">❤️ Like</div>
+            <div class="pill s10-act">🔖 Save</div>
+            <div class="pill s10-act">↗ Share</div>
+          </div>
+          <p class="body-text" id="s10-sub" style="font-size:38px;color:var(--ink);">AI explained — minus the jargon.</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+
+      tl.to("#progress", { scaleX: 1, duration: 47, ease: "none" }, 0);
+
+      /* visibility toggles */
+      tl.set("#s1", { autoAlpha: 0 }, 3.0);
+      tl.set("#s2", { opacity: 1 }, 3.0); /* first shader anchor */
+      tl.set("#s4", { autoAlpha: 1 }, 11.5); tl.set("#s4", { autoAlpha: 0 }, 17.0);
+      tl.set("#s5", { autoAlpha: 1 }, 17.0); tl.set("#s5", { autoAlpha: 0 }, 21.0);
+      tl.set("#s6", { autoAlpha: 1 }, 21.0); tl.set("#s6", { autoAlpha: 0 }, 26.0);
+      tl.set("#s7", { autoAlpha: 1 }, 26.0); tl.set("#s7", { autoAlpha: 0 }, 32.0);
+      tl.set("#s8", { autoAlpha: 1 }, 32.0); tl.set("#s8", { autoAlpha: 0 }, 37.0);
+      tl.set("#s9", { autoAlpha: 1 }, 37.0); tl.set("#s9", { autoAlpha: 0 }, 42.0);
+      tl.set("#s10", { autoAlpha: 1 }, 42.0);
+
+      /* S1 frame-0 hook */
+      tl.from("#s1-hook", { scale: 1.16, duration: 0.5, ease: "power3.out" }, 0);
+      tl.to("#s1-hook", { scale: 1.03, duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.6);
+      tl.from("#s1-sub", { y: 24, autoAlpha: 0, duration: 0.45, ease: "power3.out" }, 1.0);
+      tl.to("#s1-glow", { scale: 1.2, autoAlpha: 0.8, duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.3);
+
+      /* S2 reveal */
+      tl.from("#s2-pre", { autoAlpha: 0, duration: 0.3, ease: "power2.out" }, 3.1);
+      tl.from("#s2-title", { scale: 0.4, autoAlpha: 0, duration: 0.55, ease: "back.out(1.9)" }, 3.3);
+      tl.fromTo("#s2-glow", { scale: 0.6, autoAlpha: 0 }, { scale: 1.2, autoAlpha: 0.7, duration: 0.6, ease: "expo.out" }, 3.3);
+
+      /* S3 what it is */
+      tl.from("#s3-kick", { autoAlpha: 0, duration: 0.4, ease: "power2.out" }, 6.8);
+      tl.from("#s3-title", { y: 40, autoAlpha: 0, duration: 0.55, ease: "power3.out" }, 7.0);
+      tl.from("#s3-sub", { y: 24, autoAlpha: 0, duration: 0.5, ease: "power2.out" }, 7.6);
+      tl.to("#s3-glow", { scale: 1.14, autoAlpha: 0.65, duration: 1.8, ease: "sine.inOut", yoyo: true, repeat: 1 }, 6.9);
+
+      /* S4 box stacks */
+      tl.from("#s4-kick", { x: -24, autoAlpha: 0, duration: 0.4, ease: "power2.out" }, 11.7);
+      tl.from("#s4-box", { scale: 0.94, autoAlpha: 0, duration: 0.4, ease: "power2.out" }, 11.9);
+      tl.from(".s4-seg", { x: -40, autoAlpha: 0, duration: 0.4, ease: "power3.out", stagger: 0.3 }, 12.1);
+
+      /* S5 tokens */
+      tl.from("#s5-kick", { autoAlpha: 0, duration: 0.4, ease: "power2.out" }, 17.2);
+      tl.from("#s5-title", { scale: 0.85, autoAlpha: 0, duration: 0.5, ease: "back.out(1.5)" }, 17.4);
+      tl.from("#s5-sub", { y: 20, autoAlpha: 0, duration: 0.4, ease: "power2.out" }, 18.0);
+
+      /* S6 overflow */
+      tl.from("#s6-kick", { scale: 0.7, autoAlpha: 0, duration: 0.4, ease: "back.out(1.8)" }, 21.2);
+      tl.from("#s6-title", { y: 30, autoAlpha: 0, duration: 0.45, ease: "power3.out" }, 21.4);
+      tl.from("#s6-box", { scale: 0.94, autoAlpha: 0, duration: 0.4, ease: "power2.out" }, 21.8);
+      tl.to("#s6-box", { x: 6, duration: 0.06, ease: "steps(1)", yoyo: true, repeat: 5 }, 22.6); /* shake */
+      tl.to("#s6-drop", { x: -70, autoAlpha: 0, duration: 0.5, ease: "power2.in" }, 23.0); /* oldest falls off */
+      tl.from("#s6-cap", { y: 24, autoAlpha: 0, duration: 0.45, ease: "power2.out" }, 23.4);
+
+      /* S7 counter 4K -> 1M */
+      tl.from("#s7-kick", { autoAlpha: 0, duration: 0.4, ease: "power2.out" }, 26.2);
+      (function () {
+        var o = { v: 4000 };
+        tl.fromTo(o, { v: 4000 }, {
+          v: 1000000, duration: 2.6, ease: "power2.inOut",
+          onUpdate: function () {
+            var v = o.v, t;
+            if (v >= 1000000) t = "1M";
+            else if (v >= 1000) t = Math.round(v / 1000) + "K";
+            else t = Math.round(v) + "";
+            document.getElementById("s7-count").textContent = t;
+          }
+        }, 26.5);
+      })();
+      tl.from("#s7-count", { scale: 0.6, autoAlpha: 0, duration: 0.4, ease: "back.out(2)" }, 26.5);
+      tl.from("#s7-sub", { y: 20, autoAlpha: 0, duration: 0.4, ease: "power2.out" }, 27.0);
+      tl.from("#s7-note", { y: 20, autoAlpha: 0, duration: 0.4, ease: "power2.out" }, 29.3);
+      tl.to("#s7-count", { scale: 1.08, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 29.4);
+      tl.to("#s7-glow", { scale: 1.16, autoAlpha: 0.75, duration: 2.0, ease: "sine.inOut", yoyo: true, repeat: 1 }, 26.6);
+
+      /* S8 tradeoffs */
+      tl.from("#s8-kick", { autoAlpha: 0, duration: 0.4, ease: "power2.out" }, 32.2);
+      tl.from(".s8-card", { y: 40, scale: 0.7, autoAlpha: 0, duration: 0.45, ease: "back.out(1.8)", stagger: 0.18 }, 32.5);
+      tl.from("#s8-line", { y: 30, autoAlpha: 0, duration: 0.5, ease: "power3.out" }, 33.4);
+
+      /* S9 fixes */
+      tl.from("#s9-kick", { autoAlpha: 0, duration: 0.4, ease: "power2.out" }, 37.2);
+      tl.from(".s9-row", { x: -50, autoAlpha: 0, duration: 0.45, ease: "power3.out", stagger: 0.34 }, 37.5);
+
+      /* S10 CTA */
+      tl.from("#s10-title", { scale: 0.85, autoAlpha: 0, duration: 0.5, ease: "back.out(1.5)" }, 42.2);
+      tl.from(".s10-act", { y: 50, scale: 0.7, autoAlpha: 0, duration: 0.45, ease: "back.out(1.8)", stagger: 0.1 }, 42.8);
+      tl.from("#s10-sub", { y: 20, autoAlpha: 0, duration: 0.4, ease: "power3.out" }, 43.6);
+      tl.to("#s10-follow", { scale: 1.07, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 2 }, 44.0);
+      tl.to("#s10-glow", { scale: 1.14, autoAlpha: 0.7, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 42.4);
+
+      window.HyperShader.init({
+        bgColor: getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#0b0c10",
+        scenes: ["s2", "s3"],
+        timeline: tl,
+        transitions: [{ time: 6.25, shader: "cinematic-zoom", duration: 0.5 }],
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

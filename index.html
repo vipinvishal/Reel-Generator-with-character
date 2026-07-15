@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@hyperframes/core/dist/hyperframe.runtime.iife.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@hyperframes/shader-transitions/dist/index.global.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #14121b;
+        --bg-2: #1d1a26;
+        --ink: #f5f2ec;
+        --accent: #f0502e; /* git orange */
+        --accent-soft: #ff7a52;
+        --branch: #5b8def; /* "main" blue */
+        --muted: #8a8596;
+        --accent-dim: #5c2316;
+        --ok: #4ec9a5;
+        --warn: #ffb454;
+        --font-display: "Space Grotesk", sans-serif;
+        --font-data: "JetBrains Mono", monospace;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+      }
+
+      .scene {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      .scene-content {
+        width: 100%;
+        height: 100%;
+        padding: 100px 160px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 28px;
+        box-sizing: border-box;
+        position: relative;
+        z-index: 1;
+      }
+
+      .display {
+        font-family: var(--font-display);
+        font-weight: 700;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+      }
+      .body-text {
+        font-family: var(--font-display);
+        font-weight: 300;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+      .data-text {
+        font-family: var(--font-data);
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .kicker {
+        font-family: var(--font-data);
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .grain {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 50;
+        opacity: 0.16;
+        background-image:
+          radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1.2px),
+          radial-gradient(rgba(0, 0, 0, 0.18) 1px, transparent 1.2px);
+        background-size: 3px 3px, 5px 5px;
+        background-position: 0 0, 1px 2px;
+        mix-blend-mode: overlay;
+      }
+      .vignette {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 49;
+        background: radial-gradient(ellipse at center, transparent 48%, rgba(0, 0, 0, 0.55) 100%);
+      }
+      .glow {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .prompt {
+        font-family: var(--font-data);
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .prompt .sig {
+        color: var(--accent);
+      }
+      .cursor {
+        display: inline-block;
+        width: 18px;
+        height: 0.9em;
+        background: var(--accent);
+        vertical-align: -2px;
+        margin-left: 6px;
+      }
+
+      .cmd-box {
+        font-family: var(--font-data);
+        font-weight: 500;
+        background: var(--bg-2);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-left: 4px solid var(--accent);
+        border-radius: 10px;
+        padding: 26px 34px;
+        color: var(--ink);
+      }
+      .cmd-box .flag {
+        color: var(--accent-soft);
+      }
+      .cmd-box .arg {
+        color: var(--branch);
+      }
+
+      svg .node {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      .tag {
+        font-family: var(--font-data);
+        font-weight: 700;
+        font-size: 20px;
+        letter-spacing: 0.06em;
+        padding: 8px 16px;
+        border-radius: 999px;
+        display: inline-block;
+      }
+
+      .step-row {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      .step-num {
+        font-family: var(--font-data);
+        font-weight: 700;
+        font-size: 30px;
+        color: var(--bg);
+        background: var(--accent);
+        width: 64px;
+        height: 64px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+      }
+
+      .rebase-op {
+        font-family: var(--font-data);
+        font-weight: 500;
+        font-size: 30px;
+        display: flex;
+        gap: 22px;
+        align-items: baseline;
+      }
+      .rebase-op .kw {
+        color: var(--accent-soft);
+        width: 150px;
+        display: inline-block;
+      }
+      .rebase-op .desc {
+        color: var(--muted);
+        font-family: var(--font-display);
+        font-weight: 300;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="main"
+      data-composition-id="main"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="60"
+    >
+      <audio id="bg-music" src="music.wav" data-start="0" data-duration="51.4" data-track-index="1" data-volume="0.7"></audio>
+      <!-- ===================== SCENE 1 — HOOK ===================== -->
+      <div class="scene clip" id="s1" data-start="0" data-duration="4" data-track-index="0">
+        <div class="glow" id="s1-glow" style="width:760px;height:760px;background:var(--accent-dim);top:-180px;right:-160px;opacity:0.5;"></div>
+        <div class="grain"></div>
+        <div class="vignette"></div>
+        <div class="scene-content" style="gap:34px;">
+          <div class="prompt" id="s1-prompt" style="font-size:26px;">
+            <span class="sig">~/project</span> <span style="color:var(--accent)">git</span> <span style="color:var(--ink)">rebase</span>
+          </div>
+          <h1 class="display" id="s1-title" style="font-size:170px;">
+            <span class="char">g</span><span class="char">i</span><span class="char">t</span><span class="char" style="display:inline-block;width:42px;"></span><span class="char" style="color:var(--accent)">r</span><span class="char" style="color:var(--accent)">e</span><span class="char" style="color:var(--accent)">b</span><span class="char" style="color:var(--accent)">a</span><span class="char" style="color:var(--accent)">s</span><span class="char" style="color:var(--accent)">e</span><span class="cursor" id="s1-cursor"></span>
+          </h1>
+          <p class="body-text" id="s1-sub" style="font-size:38px;">Rewrite history. Keep it&nbsp;<span style="color:var(--ink);font-weight:500;">clean &amp; linear.</span></p>
+        </div>
+      </div>
+
+      <!-- ===================== SCENE 2 — THE PROBLEM ===================== -->
+      <div class="scene clip" id="s2" data-start="4" data-duration="5" data-track-index="0" style="visibility:hidden;">
+        <div class="glow" id="s2-glow" style="width:640px;height:640px;background:#2a2330;bottom:-200px;left:-120px;opacity:0.6;"></div>
+        <div class="grain"></div>
+        <div class="vignette"></div>
+        <div class="scene-content">
+          <div class="kicker" id="s2-kick" style="color:var(--warn)">The problem</div>
+          <h2 class="display" id="s2-title" style="font-size:96px;max-width:1300px;">Parallel work leaves a <span style="color:var(--warn)">tangled</span> timeline.</h2>
+          <p class="body-text" id="s2-sub" style="font-size:36px;max-width:1150px;">Merge commits pile up. The history zig-zags. It gets hard to read what actually happened.</p>
+          <svg id="s2-graph" viewBox="0 0 1180 180" width="1180" height="180" style="margin-top:18px;">
+            <path id="s2-l1" d="M40,90 L1140,90" stroke="var(--branch)" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1100" stroke-dashoffset="1100"/>
+            <path id="s2-l2" d="M220,90 C300,90 300,30 380,30 C460,30 460,90 540,90" stroke="var(--warn)" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="360" stroke-dashoffset="360"/>
+            <path id="s2-l3" d="M620,90 C700,90 700,150 780,150 C860,150 860,90 940,90" stroke="var(--accent)" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="360" stroke-dashoffset="360"/>
+            <circle class="node s2n" cx="40" cy="90" r="16" fill="var(--branch)"/>
+            <circle class="node s2n" cx="220" cy="90" r="16" fill="var(--branch)"/>
+            <circle class="node s2n" cx="380" cy="30" r="14" fill="var(--warn)"/>
+            <circle class="node s2n" cx="540" cy="90" r="18" fill="var(--ink)"/>
+            <circle class="node s2n" cx="780" cy="150" r="14" fill="var(--accent)"/>
+            <circle class="node s2n" cx="940" cy="90" r="18" fill="var(--ink)"/>
+            <circle class="node s2n" cx="1140" cy="90" r="16" fill="var(--branch)"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- ===================== SCENE 3 — DEFINITION (anchor) ===================== -->
+      <div class="scene clip" id="s3" data-start="9" data-duration="5" data-track-index="0" style="opacity:0;">
+        <div class="glow" id="s3-glow" style="width:820px;height:820px;background:var(--accent-dim);top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.4;"></div>
+        <div class="grain"></div>
+        <div class="vignette"></div>
+        <div class="scene-content" style="gap:30px;">
+          <div class="kicker" id="s3-kick">What it is</div>
+          <h2 class="display" id="s3-title" style="font-size:84px;max-width:1500px;line-height:1.12;">
+            Rebase <span class="hl" id="s3-hl1">moves or replays</span> a sequence of commits
+            onto a <span class="hl" id="s3-hl2">new base commit.</span>
+          </h2>
+          <p class="body-text" id="s3-sub" style="font-size:34px;max-width:1200px;">It takes your work, lifts it off the old branch point, and re-applies it somewhere new.</p>
+        </div>
+      </div>
+
+      <!-- ===================== SCENE 4 — BEFORE (anchor) ===================== -->
+      <div class="scene clip" id="s4" data-start="14" data-duration="5" data-track-index="0" style="opacity:0;">
+        <div class="grain"></div>
+        <div class="vignette"></div>
+        <div class="scene-content" style="align-items:center;justify-content:center;gap:40px;">
+          <div class="tag" id="s4-tag" style="background:rgba(255,180,84,0.16);color:var(--warn);border:1px solid rgba(255,180,84,0.4);">BEFORE — diverged branches</div>
+          <svg id="s4-graph" viewBox="0 0 900 420" width="900" height="420">
+            <path id="s4-master" d="M70,150 L760,150" stroke="var(--branch)" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="700" stroke-dashoffset="700"/>
+            <path id="s4-branch" d="M210,150 C300,150 300,310 390,310 L760,310" stroke="var(--accent)" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="650" stroke-dashoffset="650"/>
+            <circle class="node s4m" cx="70" cy="150" r="20" fill="var(--branch)"/>
+            <circle class="node s4m" cx="210" cy="150" r="20" fill="var(--branch)"/>
+            <circle class="node s4m" cx="480" cy="150" r="20" fill="var(--branch)"/>
+            <circle class="node s4m" cx="760" cy="150" r="20" fill="var(--branch)"/>
+            <circle class="node s4t" cx="390" cy="310" r="18" fill="var(--accent)"/>
+            <circle class="node s4t" cx="575" cy="310" r="18" fill="var(--accent)"/>
+            <circle class="node s4t" cx="760" cy="310" r="18" fill="var(--accent)"/>
+            <text x="790" y="157" fill="var(--branch)" font-family="JetBrains Mono" font-weight="700" font-size="26">main</text>
+            <text x="790" y="317" fill="var(--accent)" font-family="JetBrains Mono" font-weight="700" font-size="26">topic</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- ===================== SCENE 5 — AFTER (anchor) ===================== -->
+      <div class="scene clip" id="s5" data-start="19" data-duration="5" data-track-index="0" style="opacity:0;">
+        <div class="glow" id="s5-glow" style="width:900px;height:520px;background:var(--accent-dim);top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.5;"></div>
+        <div class="grain"></div>
+        <div class="vignette"></div>
+        <div class="scene-content" style="align-items:center;justify-content:center;gap:44px;">
+          <div class="tag" id="s5-tag" style="background:rgba(78,201,165,0.15);color:var(--ok);border:1px solid rgba(78,201,165,0.4);">AFTER — one clean, linear line</div>
+          <svg id="s5-graph" viewBox="0 0 1000 200" width="1000" height="200">
+            <path id="s5-line" d="M60,100 L940,100" stroke="var(--branch)" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="900" stroke-dashoffset="900"/>
+            <circle class="node s5o" cx="60" cy="100" r="20" fill="var(--branch)"/>
+            <circle class="node s5o" cx="200" cy="100" r="20" fill="var(--branch)"/>
+            <circle class="node s5o" cx="340" cy="100" r="20" fill="var(--branch)"/>
+            <circle class="node s5o" cx="480" cy="100" r="20" fill="var(--branch)"/>
+            <circle class="node s5n" cx="640" cy="100" r="20" fill="var(--accent)"/>
+            <circle class="node s5n" cx="780" cy="100" r="20" fill="var(--accent)"/>
+            <circle class="node s5n" cx="920" cy="100" r="20" fill="var(--accent)"/>
+            <text x="600" y="165" fill="var(--accent)" font-family="JetBrains Mono" font-weight="700" font-size="24">replayed on top</text>
+          </svg>
+          <p class="body-text" id="s5-cap" style="font-size:34px;color:var(--ink);">Your commits, re-applied right after the latest work.</p>
+        </div>
+      </div>
+
+      <!-- ===================== SCENE 6 — HOW IT WORKS ===================== -->
+      <div class="scene clip" id="s6" data-start="24" data-duration="5" data-track-index="0" style="visibility:hidden;">
+        <div class="glow" id="s6-glow" style="width:600px;height:600px;background:#241b2e;top:-160px;left:-120px;opacity:0.6;"></div>
+        <div class="grain"></div>
+        <div class="vignette"></div>
+        <div class="scene-content" style="gap:36px;">
+          <div class="kicker" id="s6-kick">Under the hood</div>
+          <div class="step-row s6-step"><div class="step-num">1</div><div class="display" style="font-size:50px;font-weight:500;">Find the <span style="color:var(--accent)">common ancestor</span></div></div>
+          <div class="step-row s6-step"><div class="step-num">2</div><div class="display" style="font-size:50px;font-weight:500;">Replay each commit as a <span style="color:var(--accent)">patch</span></div></div>
+          <div class="step-row s6-step"><div class="step-num">3</div><div class="display" style="font-size:50px;font-weight:500;">Land them on the <span style="color:var(--accent)">new base</span></div></div>
+        </div>
+      </div>
+
+      <!-- ===================== SCENE 7 — NEW SHAS ===================== -->
+      <div class="scene clip" id="s7" data-start="29" data-duration="5" data-track-index="0" style="visibility:hidden;">
+        <div class="glow" id="s7-glow" style="width:700px;height:700px;background:var(--accent-dim);bottom:-220px;right:-140px;opacity:0.45;"></div>
+        <div class="grain"></div>
+        <div class="vignette"></div>
+        <div class="scene-content" style="gap:34px;">
+          <div class="kicker" id="s7-kick" style="color:var(--warn)">Important</div>
+          <h2 class="display" id="s7-title" style="font-size:78px;max-width:1450px;">Replayed commits are <span style="color:var(--accent)">brand new</span> — same changes, new IDs.</h2>
+          <div id="s7-hash" class="data-text" style="font-size:48px;display:flex;align-items:center;gap:34px;margin-top:10px;">
+            <span style="color:var(--muted);text-decoration:line-through;" id="s7-old">a1b2c3d</span>
+            <span style="color:var(--accent);font-size:54px;">&rarr;</span>
+            <span style="color:var(--accent)" id="s7-new">f9e8d70</span>
+          </div>
+          <p class="body-text" id="s7-sub" style="font-size:32px;max-width:1150px;">Rebase doesn't move commits — it rewrites them. That's why it's called rewriting history.</p>
+        </div>
+      </div>
+
+      <!-- ===================== SCENE 8 — USE CASE: UPSTREAM ===================== -->
+      <div class="scene clip" id="s8" data-start="34" data-duration="5" data-track-index="0" style="visibility:hidden;">
+        <div class="glow" id="s8-glow" style="width:620px;height:620px;background:#1c2533;top:-150px;right:-120px;opacity:0.6;"></div>
+        <div class="grain"></div>
+        <div class="vignette"></div>
+        <div class="scene-content" style="gap:34px;">
+          <div class="kicker" id="s8-kick">Everyday use</div>
+          <h2 class="display" id="s8-title" style="font-size:74px;max-width:1450px;">Pull in upstream updates — without merge bubbles.</h2>
+          <div class="cmd-box s8-cmd" style="font-size:40px;">$ git fetch <span class="arg">origin</span></div>
+          <div class="cmd-box s8-cmd" style="font-size:40px;">$ git rebase <span class="arg">origin/main</span><span class="cursor" id="s8-cursor" style="height:0.8em;"></span></div>
+        </div>
+      </div>
+
+      <!-- ===================== SCENE 9 — INTERACTIVE ===================== -->
+      <div class="scene clip" id="s9" data-start="39" data-duration="5" data-track-index="0" style="visibility:hidden;">
+        <div class="glow" id="s9-glow" style="width:640px;height:640px;background:var(--accent-dim);bottom:-200px;left:-140px;opacity:0.45;"></div>
+        <div class="grain"></div>
+        <div class="vignette"></div>
+        <div class="scene-content" style="gap:30px;">
+          <div class="kicker" id="s9-kick">Interactive rebase</div>
+          <div class="cmd-box s9-cmd" style="font-size:38px;max-width:760px;">$ git rebase <span class="flag">-i</span> <span class="arg">HEAD~5</span></div>
+          <div class="rebase-op s9-op"><span class="kw">squash</span><span class="desc">combine commits into one</span></div>
+          <div class="rebase-op s9-op"><span class="kw">reword</span><span class="desc">rewrite a commit message</span></div>
+          <div class="rebase-op s9-op"><span class="kw">drop</span><span class="desc">delete a commit entirely</span></div>
+          <div class="rebase-op s9-op"><span class="kw">reorder</span><span class="desc">change the order of commits</span></div>
+        </div>
+      </div>
+
+      <!-- ===================== SCENE 10 — BENEFITS ===================== -->
+      <div class="scene clip" id="s10" data-start="44" data-duration="5" data-track-index="0" style="visibility:hidden;">
+        <div class="glow" id="s10-glow" style="width:760px;height:500px;background:var(--accent-dim);top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.4;"></div>
+        <div class="grain"></div>
+        <div class="vignette"></div>
+        <div class="scene-content" style="align-items:center;text-align:center;gap:46px;">
+          <div class="kicker" id="s10-kick">Why bother</div>
+          <div style="display:flex;gap:40px;justify-content:center;width:100%;">
+            <div class="s10-card" style="flex:1;max-width:420px;background:var(--bg-2);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:50px 30px;">
+              <div class="data-text" style="font-size:60px;color:var(--accent);">↧</div>
+              <div class="display" style="font-size:40px;margin-top:16px;">Linear history</div>
+              <p class="body-text" style="font-size:26px;margin-top:12px;">no merge-commit noise</p>
+            </div>
+            <div class="s10-card" style="flex:1;max-width:420px;background:var(--bg-2);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:50px 30px;">
+              <div class="data-text" style="font-size:60px;color:var(--accent);">≣</div>
+              <div class="display" style="font-size:40px;margin-top:16px;">Readable log</div>
+              <p class="body-text" style="font-size:26px;margin-top:12px;">easy to follow &amp; review</p>
+            </div>
+            <div class="s10-card" style="flex:1;max-width:420px;background:var(--bg-2);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:50px 30px;">
+              <div class="data-text" style="font-size:60px;color:var(--accent);">✓</div>
+              <div class="display" style="font-size:40px;margin-top:16px;">Clean PRs</div>
+              <p class="body-text" style="font-size:26px;margin-top:12px;">tidy, intentional commits</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== SCENE 11 — GOLDEN RULE ===================== -->
+      <div class="scene clip" id="s11" data-start="49" data-duration="6" data-track-index="0" style="visibility:hidden;">
+        <div class="glow" id="s11-glow" style="width:900px;height:900px;background:#3a1a12;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.55;"></div>
+        <div class="grain"></div>
+        <div class="vignette"></div>
+        <div class="scene-content" style="align-items:center;text-align:center;gap:34px;">
+          <div class="kicker" id="s11-kick" style="color:var(--accent)">⚠ The golden rule</div>
+          <h2 class="display" id="s11-title" style="font-size:104px;max-width:1500px;line-height:1.08;">Never rebase commits<br/>that are <span style="color:var(--accent)">already shared.</span></h2>
+          <p class="body-text" id="s11-sub" style="font-size:36px;max-width:1200px;">Rewriting public history breaks everyone who pulled it. Rebase your <span style="color:var(--ink);font-weight:500;">local, private</span> work — merge what's shared.</p>
+        </div>
+      </div>
+
+      <!-- ===================== SCENE 12 — CTA / CLOSE ===================== -->
+      <div class="scene clip" id="s12" data-start="55" data-duration="5" data-track-index="0" style="visibility:hidden;">
+        <div class="glow" id="s12-glow" style="width:820px;height:820px;background:var(--accent-dim);top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.5;"></div>
+        <div class="grain"></div>
+        <div class="vignette"></div>
+        <div class="scene-content" style="align-items:center;text-align:center;gap:24px;">
+          <p class="body-text" id="s12-tag" style="font-size:30px;color:var(--muted);">git rebase — keep your history clean.</p>
+          <h2 class="display" id="s12-title" style="font-size:92px;">Found this <span style="color:var(--accent)">useful?</span></h2>
+          <div id="s12-actions" style="display:flex;gap:24px;align-items:center;justify-content:center;margin-top:8px;flex-wrap:wrap;">
+            <div class="s12-act" id="s12-subbtn" style="background:#ff0033;color:#fff;font-family:var(--font-display);font-weight:700;font-size:40px;padding:22px 50px;border-radius:14px;display:flex;align-items:center;gap:14px;box-shadow:0 12px 40px rgba(255,0,51,0.35);">▶&nbsp;&nbsp;Subscribe</div>
+            <div class="s12-act" style="background:var(--bg-2);border:1px solid rgba(255,255,255,0.12);color:var(--ink);font-family:var(--font-display);font-weight:500;font-size:34px;padding:20px 30px;border-radius:14px;">👍 Like</div>
+            <div class="s12-act" id="s12-bell" style="background:var(--bg-2);border:1px solid rgba(255,255,255,0.12);color:var(--ink);font-family:var(--font-display);font-weight:500;font-size:34px;padding:20px 30px;border-radius:14px;">🔔 Bell</div>
+            <div class="s12-act" style="background:var(--bg-2);border:1px solid rgba(255,255,255,0.12);color:var(--ink);font-family:var(--font-display);font-weight:500;font-size:34px;padding:20px 30px;border-radius:14px;">🔗 Connect</div>
+          </div>
+          <p class="body-text" id="s12-sub" style="font-size:30px;color:var(--ink);margin-top:8px;">New dev explainers every week — hit the bell. 🔔</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+
+      /* ---------- Non-anchor visibility toggles (autoAlpha) ---------- */
+      tl.set("#s1", { autoAlpha: 0 }, 4.0);
+      tl.set("#s2", { autoAlpha: 1 }, 4.0);
+      tl.set("#s2", { autoAlpha: 0 }, 9.0);
+      /* s3, s4, s5 are shader anchors — HyperShader owns their opacity */
+      tl.set("#s3", { opacity: 1 }, 9.0); /* first anchor must be shown explicitly */
+      tl.set("#s6", { autoAlpha: 1 }, 24.0);
+      tl.set("#s6", { autoAlpha: 0 }, 29.0);
+      tl.set("#s7", { autoAlpha: 1 }, 29.0);
+      tl.set("#s7", { autoAlpha: 0 }, 34.0);
+      tl.set("#s8", { autoAlpha: 1 }, 34.0);
+      tl.set("#s8", { autoAlpha: 0 }, 39.0);
+      tl.set("#s9", { autoAlpha: 1 }, 39.0);
+      tl.set("#s9", { autoAlpha: 0 }, 44.0);
+      tl.set("#s10", { autoAlpha: 1 }, 44.0);
+      tl.set("#s10", { autoAlpha: 0 }, 49.0);
+      tl.set("#s11", { autoAlpha: 1 }, 49.0);
+      tl.set("#s11", { autoAlpha: 0 }, 55.0);
+      tl.set("#s12", { autoAlpha: 1 }, 55.0);
+
+      /* ===================== SCENE 1 (0-4) ===================== */
+      tl.from("#s1-prompt", { y: -20, autoAlpha: 0, duration: 0.5, ease: "power2.out" }, 0.2);
+      tl.from(".char", { y: 80, autoAlpha: 0, duration: 0.5, ease: "back.out(1.7)", stagger: { each: 0.05, from: "start" } }, 0.5);
+      tl.from("#s1-sub", { y: 24, autoAlpha: 0, duration: 0.5, ease: "power3.out" }, 1.4);
+      tl.to("#s1-cursor", { autoAlpha: 0, duration: 0.4, ease: "steps(1)", yoyo: true, repeat: 5 }, 1.6);
+      tl.set("#s1-cursor", { autoAlpha: 0 }, 4.0);
+      tl.to("#s1-glow", { scale: 1.18, autoAlpha: 0.7, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.6);
+
+      /* ===================== SCENE 2 (4-9) ===================== */
+      tl.from("#s2-kick", { x: -24, autoAlpha: 0, duration: 0.5, ease: "power2.out" }, 4.2);
+      tl.from("#s2-title", { y: 40, autoAlpha: 0, duration: 0.6, ease: "power3.out" }, 4.4);
+      tl.from("#s2-sub", { y: 24, autoAlpha: 0, duration: 0.5, ease: "power2.out" }, 4.8);
+      tl.to(["#s2-l1", "#s2-l2", "#s2-l3"], { strokeDashoffset: 0, duration: 1.0, ease: "power2.inOut", stagger: 0.15 }, 5.2);
+      tl.from(".s2n", { scale: 0, autoAlpha: 0, duration: 0.4, ease: "back.out(2)", stagger: 0.07 }, 5.6);
+      tl.to("#s2-graph", { y: -8, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 6.8);
+
+      /* ===================== SCENE 3 (9-14) — anchor ===================== */
+      tl.from("#s3-kick", { x: -24, autoAlpha: 0, duration: 0.5, ease: "power2.out" }, 9.3);
+      tl.from("#s3-title", { y: 44, autoAlpha: 0, duration: 0.7, ease: "power3.out" }, 9.5);
+      tl.from("#s3-sub", { y: 24, autoAlpha: 0, duration: 0.5, ease: "power2.out" }, 10.1);
+      gsap.set("#s3-hl1", { backgroundImage: "linear-gradient(var(--accent-dim),var(--accent-dim))", backgroundRepeat: "no-repeat", backgroundPosition: "0 88%", backgroundSize: "0% 36%" });
+      gsap.set("#s3-hl2", { backgroundImage: "linear-gradient(var(--accent-dim),var(--accent-dim))", backgroundRepeat: "no-repeat", backgroundPosition: "0 88%", backgroundSize: "0% 36%" });
+      tl.to("#s3-hl1", { backgroundSize: "100% 36%", duration: 0.5, ease: "power2.out" }, 10.6);
+      tl.to("#s3-hl2", { backgroundSize: "100% 36%", duration: 0.5, ease: "power2.out" }, 11.3);
+      tl.to("#s3-glow", { scale: 1.15, autoAlpha: 0.55, duration: 2.0, ease: "sine.inOut", yoyo: true, repeat: 1 }, 9.6);
+
+      /* ===================== SCENE 4 (14-19) — anchor BEFORE ===================== */
+      tl.from("#s4-tag", { y: -24, autoAlpha: 0, duration: 0.5, ease: "back.out(1.6)" }, 14.3);
+      tl.to("#s4-master", { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, 14.5);
+      tl.from(".s4m", { scale: 0, autoAlpha: 0, duration: 0.4, ease: "back.out(2)", stagger: 0.12 }, 14.8);
+      tl.to("#s4-branch", { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, 15.6);
+      tl.from(".s4t", { scale: 0, autoAlpha: 0, duration: 0.4, ease: "back.out(2)", stagger: 0.12 }, 16.1);
+      tl.to("#s4-graph", { y: -10, duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 17.0);
+
+      /* ===================== SCENE 5 (19-24) — anchor AFTER ===================== */
+      tl.from("#s5-tag", { y: -24, autoAlpha: 0, duration: 0.5, ease: "back.out(1.6)" }, 19.3);
+      tl.to("#s5-line", { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, 19.4);
+      tl.from(".s5o", { scale: 0, autoAlpha: 0, duration: 0.35, ease: "back.out(2)", stagger: 0.1 }, 19.7);
+      tl.from(".s5n", { y: 70, scale: 0, autoAlpha: 0, duration: 0.5, ease: "back.out(1.8)", stagger: 0.14 }, 20.6);
+      tl.fromTo(".s5n", { filter: "drop-shadow(0 0 0px var(--accent))" }, { filter: "drop-shadow(0 0 14px var(--accent))", duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 1 }, 21.4);
+      tl.from("#s5-cap", { y: 24, autoAlpha: 0, duration: 0.5, ease: "power2.out" }, 21.6);
+      tl.to("#s5-glow", { scale: 1.12, autoAlpha: 0.65, duration: 2.0, ease: "sine.inOut", yoyo: true, repeat: 1 }, 19.6);
+
+      /* ===================== SCENE 6 (24-29) ===================== */
+      tl.from("#s6-kick", { x: -24, autoAlpha: 0, duration: 0.5, ease: "power2.out" }, 24.3);
+      tl.from(".s6-step", { x: -50, autoAlpha: 0, duration: 0.55, ease: "power3.out", stagger: 0.4 }, 24.6);
+      tl.from(".s6-step .step-num", { scale: 0, duration: 0.45, ease: "back.out(2)", stagger: 0.4 }, 24.7);
+      tl.to("#s6-glow", { scale: 1.15, autoAlpha: 0.7, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 24.8);
+
+      /* ===================== SCENE 7 (29-34) ===================== */
+      tl.from("#s7-kick", { x: -24, autoAlpha: 0, duration: 0.5, ease: "power2.out" }, 29.3);
+      tl.from("#s7-title", { y: 40, autoAlpha: 0, duration: 0.6, ease: "power3.out" }, 29.5);
+      tl.from("#s7-old", { autoAlpha: 0, x: -20, duration: 0.5, ease: "power2.out" }, 30.2);
+      (function () {
+        var pool = "0123456789abcdef";
+        var finalHash = "f9e8d70";
+        var prog = { t: 0 };
+        tl.fromTo(prog, { t: 0 }, {
+          t: 1, duration: 1.0, ease: "power1.inOut",
+          onUpdate: function () {
+            var locked = Math.floor(prog.t * finalHash.length);
+            var out = "";
+            for (var i = 0; i < finalHash.length; i++) {
+              if (i < locked) { out += finalHash[i]; }
+              else { out += pool[(i * 7 + Math.floor(prog.t * 53)) % 16]; }
+            }
+            document.getElementById("s7-new").textContent = out;
+          }
+        }, 30.4);
+      })();
+      tl.from("#s7-sub", { y: 24, autoAlpha: 0, duration: 0.5, ease: "power2.out" }, 31.4);
+      tl.to("#s7-glow", { scale: 1.15, autoAlpha: 0.6, duration: 2.0, ease: "sine.inOut", yoyo: true, repeat: 1 }, 29.6);
+
+      /* ===================== SCENE 8 (34-39) ===================== */
+      tl.from("#s8-kick", { x: -24, autoAlpha: 0, duration: 0.5, ease: "power2.out" }, 34.3);
+      tl.from("#s8-title", { y: 36, autoAlpha: 0, duration: 0.6, ease: "power3.out" }, 34.5);
+      tl.from(".s8-cmd", { y: 30, autoAlpha: 0, duration: 0.5, ease: "power3.out", stagger: 0.5 }, 35.2);
+      tl.to("#s8-cursor", { autoAlpha: 0, duration: 0.4, ease: "steps(1)", yoyo: true, repeat: 5 }, 36.4);
+      tl.to("#s8-glow", { scale: 1.12, autoAlpha: 0.7, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 34.6);
+
+      /* ===================== SCENE 9 (39-44) ===================== */
+      tl.from("#s9-kick", { x: -24, autoAlpha: 0, duration: 0.5, ease: "power2.out" }, 39.3);
+      tl.from(".s9-cmd", { y: 30, autoAlpha: 0, duration: 0.5, ease: "power3.out" }, 39.5);
+      tl.from(".s9-op", { x: -40, autoAlpha: 0, duration: 0.5, ease: "power2.out", stagger: 0.22 }, 40.1);
+      tl.from(".s9-op .kw", { color: "#f5f2ec", duration: 0.4, ease: "power2.out", stagger: 0.22 }, 40.3);
+      tl.to("#s9-glow", { scale: 1.15, autoAlpha: 0.6, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 39.6);
+
+      /* ===================== SCENE 10 (44-49) ===================== */
+      tl.from("#s10-kick", { y: -20, autoAlpha: 0, duration: 0.5, ease: "power2.out" }, 44.3);
+      tl.from(".s10-card", { y: 60, autoAlpha: 0, duration: 0.6, ease: "back.out(1.5)", stagger: 0.18 }, 44.6);
+      tl.to(".s10-card", { y: -12, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: 0.1 }, 46.0);
+      tl.to("#s10-glow", { scale: 1.12, autoAlpha: 0.55, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 44.6);
+
+      /* ===================== SCENE 11 (49-55) — GOLDEN RULE ===================== */
+      tl.from("#s11-kick", { scale: 0.6, autoAlpha: 0, duration: 0.5, ease: "back.out(1.8)" }, 49.4);
+      tl.from("#s11-title", { y: 50, autoAlpha: 0, duration: 0.7, ease: "power3.out" }, 49.6);
+      tl.from("#s11-sub", { y: 28, autoAlpha: 0, duration: 0.6, ease: "power2.out" }, 50.4);
+      tl.to("#s11-glow", { scale: 1.18, autoAlpha: 0.75, duration: 1.8, ease: "sine.inOut", yoyo: true, repeat: 2 }, 49.6);
+      tl.to("#s11-kick", { scale: 1.06, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: 2 }, 51.0);
+
+      /* ===================== SCENE 12 (55-60) — SUBSCRIBE CTA ===================== */
+      tl.from("#s12-tag", { y: -20, autoAlpha: 0, duration: 0.5, ease: "power2.out" }, 55.2);
+      tl.from("#s12-title", { scale: 0.85, autoAlpha: 0, duration: 0.6, ease: "back.out(1.5)" }, 55.4);
+      tl.from(".s12-act", { y: 50, scale: 0.7, autoAlpha: 0, duration: 0.5, ease: "back.out(1.8)", stagger: 0.14 }, 56.0);
+      tl.from("#s12-sub", { y: 24, autoAlpha: 0, duration: 0.5, ease: "power3.out" }, 56.9);
+      /* subscribe button pulse for emphasis */
+      tl.to("#s12-subbtn", { scale: 1.08, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 3 }, 57.4);
+      /* bell wiggle */
+      tl.to("#s12-bell", { rotation: -12, duration: 0.12, ease: "sine.inOut", yoyo: true, repeat: 5 }, 57.6);
+      tl.to("#s12-glow", { scale: 1.15, autoAlpha: 0.7, duration: 2.0, ease: "sine.inOut", yoyo: true, repeat: 1 }, 55.5);
+
+      /* ---------- Shader transitions (2) — concentrated on the transformation ---------- */
+      window.HyperShader.init({
+        bgColor:
+          getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#14121b",
+        scenes: ["s3", "s4", "s5"],
+        timeline: tl,
+        transitions: [
+          { time: 13.75, shader: "cross-warp-morph", duration: 0.5 },
+          { time: 18.75, shader: "cinematic-zoom", duration: 0.5 },
+        ],
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

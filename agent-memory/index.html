@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@hyperframes/core/dist/hyperframe.runtime.iife.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0c10;
+        --floor: #0e1016;
+        --panel: #12141c;
+        --panel-2: #181b25;
+        --ink: #eef1f7;
+        --accent: #8b7bff;
+        --accent-soft: #b3a8ff;
+        --lime: #c6f24e;
+        --muted: #6b7385;
+        --slate: #5c6a80;
+        --slate-2: #47536a;
+        --skin: #f2a97e;
+        --red: #ff5d6c;
+        --line: rgba(255, 255, 255, 0.09);
+        --font-display: "Space Grotesk", sans-serif;
+        --font-data: "JetBrains Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--ink); }
+
+      .scene { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+
+      /* ---------- camera ---------- */
+      #stage { position: absolute; inset: 0; transform-origin: 58% 52%; }
+
+      /* ---------- room ---------- */
+      .wall { position: absolute; left: 0; top: 0; width: 1920px; height: 790px; background: var(--bg); }
+      .floor { position: absolute; left: 0; top: 790px; width: 1920px; height: 290px;
+        background: linear-gradient(180deg, var(--floor) 0%, #0a0b0f 100%); }
+      .floor::before { content: ""; position: absolute; left: 0; top: 0; width: 1920px; height: 1px; background: rgba(255,255,255,0.07); }
+
+      .glow { position: absolute; border-radius: 50%; filter: blur(150px); pointer-events: none; z-index: 0; }
+      .grain { position: absolute; inset: 0; pointer-events: none; z-index: 50; opacity: 0.12; mix-blend-mode: overlay;
+        background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1.2px), radial-gradient(rgba(0,0,0,0.16) 1px, transparent 1.2px);
+        background-size: 3px 3px, 5px 5px; background-position: 0 0, 1px 2px; }
+      .vignette { position: absolute; inset: 0; pointer-events: none; z-index: 49;
+        background: radial-gradient(ellipse at 58% 50%, transparent 42%, rgba(0,0,0,0.72) 100%); }
+
+      #progress { position: absolute; top: 0; left: 0; height: 6px; width: 100%;
+        background: linear-gradient(90deg, var(--accent), var(--lime)); transform-origin: left center; z-index: 60; }
+      #hud { position: absolute; top: 34px; left: 52px; font-family: var(--font-data); font-weight: 700;
+        font-size: 17px; letter-spacing: 0.22em; color: var(--muted); z-index: 60; }
+
+      /* ---------- furniture ---------- */
+
+      .plant-pot { position: absolute; left: 1782px; top: 706px; width: 84px; height: 84px; background: var(--slate-2); border-radius: 6px 6px 16px 16px; }
+      .leaf { position: absolute; background: var(--lime); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; transform-origin: 50% 100%; }
+
+      /* ---------- monitor ---------- */
+      .monitor { position: absolute; left: 950px; top: 150px; width: 780px; height: 470px;
+        background: #0d0f16; border: 14px solid #333d4f; border-radius: 16px; overflow: hidden;
+        box-shadow: 0 40px 110px rgba(0, 0, 0, 0.66); }
+      .mon-stand { position: absolute; left: 1310px; top: 620px; width: 60px; height: 26px; background: var(--slate-2); }
+      .mon-foot { position: absolute; left: 1250px; top: 640px; width: 180px; height: 9px; border-radius: 4px; background: var(--slate); }
+
+      .screen { position: absolute; inset: 0; background: var(--panel); overflow: hidden; }
+      .pane { position: absolute; inset: 0; }
+
+      /* idle prompt */
+      #scr-idle { display: flex; align-items: center; justify-content: center; gap: 6px;
+        font-family: var(--font-data); font-weight: 500; font-size: 30px; color: var(--muted); }
+      #idle-cur { width: 15px; height: 4px; background: var(--muted); }
+
+      /* search pane */
+      #scr-search { padding: 30px 30px; display: flex; flex-direction: column; gap: 11px; }
+      .searchbar { display: flex; align-items: center; gap: 10px; background: var(--panel-2);
+        border: 1px solid var(--line); border-radius: 9px; padding: 11px 14px; }
+      .searchbar .mag { width: 11px; height: 11px; border: 1.6px solid var(--muted); border-radius: 50%; flex: none; }
+      .q { font-family: var(--font-data); font-weight: 500; font-size: 15px; color: var(--ink);
+        white-space: pre; overflow: hidden; display: inline-block; }
+      .res { display: flex; align-items: center; gap: 9px; background: var(--panel-2); border: 1px solid var(--line);
+        border-radius: 8px; padding: 10px 14px; font-family: var(--font-data); font-weight: 400;
+        font-size: 13px; color: var(--muted); }
+      .res .tri { width: 0; height: 0; border-left: 5px solid var(--muted); border-top: 3.5px solid transparent;
+        border-bottom: 3.5px solid transparent; flex: none; }
+      #res-hit { border-color: var(--lime); color: var(--lime); font-weight: 700;
+        background: rgba(198, 242, 78, 0.09); box-shadow: 0 0 0 1px rgba(198,242,78,0.25), 0 0 26px rgba(198, 242, 78, 0.22); }
+      #res-hit .tri { border-left-color: var(--lime); }
+      .enter { margin-left: auto; font-size: 10px; font-weight: 700; color: #0b0c10; background: var(--lime);
+        padding: 2px 7px; border-radius: 4px; }
+
+      /* lab pane */
+      #scr-lab { display: flex; gap: 12px; padding: 14px; }
+      .rail { width: 186px; flex: none; display: flex; flex-direction: column; gap: 9px; }
+      .tag { display: inline-flex; align-items: center; gap: 5px; align-self: flex-start;
+        font-family: var(--font-data); font-weight: 700; font-size: 9px; letter-spacing: 0.13em;
+        color: var(--accent); background: rgba(139, 123, 255, 0.13); border: 1px solid rgba(139, 123, 255, 0.3);
+        padding: 3px 7px; border-radius: 4px; }
+      .ringwrap { display: flex; align-items: center; gap: 10px; }
+      .ring-pct { font-family: var(--font-data); font-weight: 700; font-size: 13px; color: var(--lime); }
+      .rows { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+      .row { display: flex; align-items: center; gap: 7px; font-family: var(--font-data); font-weight: 500;
+        font-size: 11px; color: var(--muted); }
+      .row .dot { width: 8px; height: 8px; border-radius: 50%; border: 1.4px solid var(--muted); flex: none; }
+      .row .kind { font-size: 8px; letter-spacing: 0.1em; color: #414a5c; margin-left: auto; }
+      .row.on { color: var(--lime); }
+      .row.on .dot { border-color: var(--lime); background: var(--lime); }
+
+      .center { flex: 1; display: flex; flex-direction: column; gap: 8px; border-left: 1px solid var(--line);
+        border-right: 1px solid var(--line); padding: 0 12px; }
+      .c-kick { font-family: var(--font-data); font-weight: 700; font-size: 9px; letter-spacing: 0.16em; color: var(--muted); }
+      .c-title { font-family: var(--font-display); font-weight: 700; font-size: 19px; line-height: 1.15; color: var(--lime); }
+      .bar { height: 5px; border-radius: 3px; background: #232838; }
+      .struct { font-family: var(--font-data); font-weight: 400; font-size: 9.5px; line-height: 1.7; color: #4d566a; white-space: pre; }
+      .struct .k { color: var(--accent-soft); }
+
+      .term { width: 210px; flex: none; display: flex; flex-direction: column; gap: 6px; }
+      .term-bar { display: flex; gap: 10px; font-family: var(--font-data); font-weight: 700; font-size: 9px; }
+      .term-bar .active { color: var(--ink); border-bottom: 1.5px solid var(--lime); padding-bottom: 2px; }
+      .term-bar .idle { color: #3c4456; }
+      .tline { font-family: var(--font-data); font-weight: 500; font-size: 9.5px; line-height: 1.75;
+        white-space: pre; overflow: hidden; color: var(--ink); }
+      .tline .ok { color: var(--lime); }
+      .tline .cmd { color: var(--accent-soft); }
+
+      /* ---------- caption block (the readable content) ---------- */
+      /* width stops at x=580 — the character's head rect starts at x=620 */
+      #captions { position: absolute; left: 110px; top: 205px; width: 470px; height: 280px; z-index: 20; }
+      .cap { position: absolute; left: 0; top: 0; width: 470px; }
+      .cap-kick { font-family: var(--font-data); font-weight: 700; font-size: 19px; letter-spacing: 0.24em;
+        text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+      .cap-name { font-family: var(--font-display); font-weight: 700; font-size: 68px; line-height: 1.0;
+        letter-spacing: -0.02em; color: var(--ink); margin-bottom: 20px; }
+      .cap-line { font-family: var(--font-display); font-weight: 300; font-size: 26px; line-height: 1.45; color: #8b94a6; }
+      .cap-line b { font-weight: 500; color: var(--ink); }
+
+      /* ---------- payoff card ---------- */
+      #payoff { position: absolute; left: 820px; top: 250px; width: 960px; z-index: 30;
+        background: rgba(18, 20, 28, 0.95); border: 1px solid var(--line); border-radius: 20px;
+        padding: 44px 46px; box-shadow: 0 40px 120px rgba(0, 0, 0, 0.75); }
+      #payoff .p-kick { font-family: var(--font-data); font-weight: 700; font-size: 17px; letter-spacing: 0.24em;
+        text-transform: uppercase; color: var(--muted); margin-bottom: 30px; }
+      .p-row { display: flex; align-items: flex-start; gap: 18px; font-family: var(--font-display); }
+      .p-mark { font-size: 40px; line-height: 1; font-weight: 700; flex: none; width: 40px; }
+      .p-txt { font-size: 33px; line-height: 1.3; font-weight: 500; }
+      #p-bad { margin-bottom: 26px; }
+      #p-bad .p-mark { color: var(--red); }
+      #p-bad .p-txt { color: var(--muted); position: relative; display: inline-block; }
+      #strike { position: absolute; left: 0; top: 52%; height: 3px; width: 100%; background: var(--red);
+        transform-origin: left center; }
+      #p-good .p-mark { color: var(--lime); }
+      #p-good .p-txt { color: var(--ink); }
+      #p-good .p-txt b { color: var(--lime); font-weight: 700; }
+
+      .confetti { position: absolute; width: 11px; height: 11px; border-radius: 2px; z-index: 25; }
+
+      /* ---------- end card ---------- */
+      #endcard { position: absolute; inset: 0; z-index: 70; background: var(--bg);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+      #ec-logo { display: flex; align-items: center; gap: 22px; }
+      #ec-mark { width: 104px; height: 104px; border-radius: 26px; background: var(--accent);
+        display: flex; align-items: center; justify-content: center; box-shadow: 0 22px 70px rgba(139, 123, 255, 0.42); }
+      #ec-mark span { font-family: var(--font-data); font-weight: 700; font-size: 44px; color: #0b0c10; }
+      #ec-word { font-family: var(--font-display); font-weight: 700; font-size: 82px; letter-spacing: -0.02em; }
+      #ec-word i { font-style: normal; color: var(--lime); }
+      #ec-sub { font-family: var(--font-data); font-weight: 500; font-size: 22px; letter-spacing: 0.18em; color: var(--muted); }
+      #ec-chips { display: flex; gap: 12px; margin-top: 8px; }
+      .ec-chip { font-family: var(--font-data); font-weight: 700; font-size: 17px; color: var(--lime);
+        border: 1px solid rgba(198, 242, 78, 0.3); background: rgba(198, 242, 78, 0.07);
+        padding: 11px 20px; border-radius: 10px; }
+      #ec-cta { margin-top: 22px; font-family: var(--font-display); font-weight: 700; font-size: 27px;
+        color: #0b0c10; background: var(--lime); padding: 18px 44px; border-radius: 14px; }
+    </style>
+  </head>
+  <body>
+    <div id="main" data-composition-id="main" data-width="1920" data-height="1080" data-fps="60" data-start="0" data-duration="36">
+      <audio id="bg-music" src="music.wav" data-start="0" data-duration="36" data-track-index="1" data-volume="0.5"></audio>
+
+      <div id="progress"></div>
+      <div id="hud">AI · AGENT MEMORY</div>
+
+      <div class="scene clip" id="s1" data-start="0" data-duration="36" data-track-index="0">
+        <div id="stage">
+          <div class="wall"></div>
+          <div class="floor"></div>
+
+          <div class="glow" id="glow-a" style="width: 900px; height: 900px; background: #1d1740; top: -240px; left: -160px; opacity: 0.75;"></div>
+          <div class="glow" id="glow-b" style="width: 760px; height: 760px; background: #16301c; bottom: -240px; right: -140px; opacity: 0.5;"></div>
+          <div class="glow" id="glow-scr" style="width: 620px; height: 620px; background: #2a2360; top: 130px; left: 1060px; opacity: 0.5;"></div>
+
+          <!-- plant -->
+          <div class="plant-pot"></div>
+          <div class="leaf" style="left: 1790px; top: 620px; width: 22px; height: 92px; transform: rotate(-13deg);"></div>
+          <div class="leaf" style="left: 1816px; top: 604px; width: 22px; height: 108px;"></div>
+          <div class="leaf" style="left: 1841px; top: 624px; width: 22px; height: 88px; transform: rotate(13deg);"></div>
+
+          <!-- monitor -->
+          <div class="mon-foot"></div>
+          <div class="mon-stand"></div>
+          <div class="monitor">
+            <div class="screen">
+              <!-- idle -->
+              <div class="pane" id="scr-idle"><span>&gt;_</span><span id="idle-cur"></span></div>
+
+              <!-- search -->
+              <div class="pane" id="scr-search" style="opacity: 0;">
+                <div class="searchbar"><span class="mag"></span><span class="q" id="q-text">ai agent memory</span></div>
+                <div class="res r-grey"><span class="tri"></span>just save the chat history</div>
+                <div class="res r-grey"><span class="tri"></span>stuff the whole transcript in the prompt</div>
+                <div class="res r-grey"><span class="tri"></span>vector db = memory (part 1 of 9)</div>
+                <div class="res r-grey"><span class="tri"></span>6-hour crash course · recorded 2023</div>
+                <div class="res" id="res-hit"><span class="tri"></span>&gt;_ memory is a system — five kinds, one architecture<span class="enter">⏎ enter</span></div>
+              </div>
+
+              <!-- lab -->
+              <div class="pane" id="scr-lab" style="opacity: 0;">
+                <div class="rail">
+                  <span class="tag">AGENT · MEMORY</span>
+                  <div class="ringwrap">
+                    <svg width="52" height="52" viewBox="0 0 52 52">
+                      <circle cx="26" cy="26" r="21" fill="none" stroke="#232838" stroke-width="4" />
+                      <circle id="ring" cx="26" cy="26" r="21" fill="none" stroke="#c6f24e" stroke-width="4"
+                        stroke-linecap="round" transform="rotate(-90 26 26)"
+                        stroke-dasharray="131.95" stroke-dashoffset="131.95" />
+                    </svg>
+                    <span class="ring-pct" id="ring-pct">0%</span>
+                  </div>
+                  <div class="rows">
+                    <div class="row" id="row-0"><span class="dot"></span>short-term<span class="kind">SESSION</span></div>
+                    <div class="row" id="row-1"><span class="dot"></span>long-term<span class="kind">PERSIST</span></div>
+                    <div class="row" id="row-2"><span class="dot"></span>episodic<span class="kind">EVENTS</span></div>
+                    <div class="row" id="row-3"><span class="dot"></span>semantic<span class="kind">CONCEPTS</span></div>
+                    <div class="row" id="row-4"><span class="dot"></span>procedural<span class="kind">SKILLS</span></div>
+                  </div>
+                </div>
+
+                <div class="center">
+                  <div class="c-kick" id="c-kick">MEMORY · 01 OF 05</div>
+                  <div class="c-title" id="c-title">Short-Term</div>
+                  <div class="bar" style="width: 100%;"></div>
+                  <div class="bar" style="width: 76%;"></div>
+                  <div class="bar" style="width: 88%;"></div>
+                  <div class="struct" id="c-struct">{
+  <span class="k">scope</span>: "session",
+  <span class="k">holds</span>: "turns",
+  <span class="k">bounded_by</span>: ctx
+}</div>
+                  <div class="bar" style="width: 62%;"></div>
+                </div>
+
+                <div class="term">
+                  <div class="term-bar"><span class="active">Terminal</span><span class="idle">Editor</span></div>
+                  <div class="tline t-l" id="t-0"><span class="cmd">&gt; mem.write(turn, ttl="session")</span>
+<span class="ok">  ok · in-window</span></div>
+                  <div class="tline t-l" id="t-1"><span class="cmd">&gt; mem.upsert(user.prefs)</span>
+<span class="ok">  ok · persisted</span></div>
+                  <div class="tline t-l" id="t-2"><span class="cmd">&gt; mem.log(event, outcome)</span>
+<span class="ok">  ok · recalled 3</span></div>
+                  <div class="tline t-l" id="t-3"><span class="cmd">&gt; mem.link(concept, concept)</span>
+<span class="ok">  ok · graph +12</span></div>
+                  <div class="tline t-l" id="t-4"><span class="cmd">&gt; mem.save(skill, steps[])</span>
+<span class="ok">  ok · runnable</span></div>
+                </div>
+              </div>
+
+              <div class="pane" id="scr-dim" style="background: rgba(11, 12, 16, 0.82); opacity: 0;"></div>
+            </div>
+          </div>
+
+          <!-- character + desk.
+               The desk lives INSIDE this SVG, drawn after his body but before his arms:
+               he sits AT the keyboard, so the desk must occlude his waist while his
+               forearms rest on top of it. That ordering is impossible with the desk as
+               a sibling div. Consequence: the body and the arms are separate groups that
+               must move together — hence the .cx (walk x) / .cy (sit y) class pairs. -->
+          <svg id="char-svg" width="1920" height="1080" viewBox="0 0 1920 1080"
+               style="position: absolute; inset: 0; overflow: visible;">
+            <!-- chair (behind) -->
+            <g id="chair" opacity="0">
+              <rect x="588" y="536" width="13" height="140" rx="5" fill="#414c60" />
+              <rect x="586" y="660" width="118" height="15" rx="6" fill="#4d5a70" />
+              <rect x="632" y="675" width="12" height="158" rx="5" fill="#414c60" />
+              <rect x="600" y="826" width="76" height="9" rx="4" fill="#414c60" />
+            </g>
+
+            <g id="char" class="cx">
+              <g id="char-inner" class="cy">
+                <!-- legs: standing -->
+                <g id="legs-stand">
+                  <g id="leg-b">
+                    <!-- thigh: hip 640 → knee 732 -->
+                    <rect x="686" y="628" width="31" height="104" rx="14" fill="#4c5870" />
+                    <g id="knee-b">
+                      <!-- shin: knee 732 → sole 836 -->
+                      <rect x="686" y="720" width="31" height="98" rx="14" fill="#4c5870" />
+                      <!-- ankle: counter-rotates the hip so the sole stays flat on the
+                           floor through stance instead of tilting with the shin -->
+                      <g id="ankle-b">
+                        <rect x="680" y="812" width="66" height="24" rx="9" fill="#a8cf42" />
+                      </g>
+                    </g>
+                  </g>
+                  <g id="leg-f">
+                    <rect x="645" y="628" width="31" height="104" rx="14" fill="#586580" />
+                    <g id="knee-f">
+                      <rect x="645" y="720" width="31" height="98" rx="14" fill="#586580" />
+                      <g id="ankle-f">
+                        <rect x="639" y="812" width="66" height="24" rx="9" fill="var(--lime)" />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+
+                <!-- legs: sitting. Front-on, two legs under the desk — the old side-on
+                     thigh+shin only read while he sat BESIDE the desk. Thighs are omitted:
+                     the apron (660–692) covers them entirely. Shoes land at rendered
+                     812–836, matching legs-stand, so his feet don't sink when he sits. -->
+                <g id="legs-sit" opacity="0">
+                  <rect x="636" y="660" width="34" height="132" rx="15" fill="#4c5870" />
+                  <rect x="626" y="786" width="66" height="24" rx="9" fill="#a8cf42" />
+                  <rect x="692" y="660" width="34" height="132" rx="15" fill="#586580" />
+                  <rect x="682" y="786" width="66" height="24" rx="9" fill="var(--lime)" />
+                </g>
+
+                <!-- torso -->
+                <g id="torso">
+                  <rect x="618" y="492" width="126" height="172" rx="30" fill="#5c6a80" />
+                  <rect x="678" y="506" width="4" height="140" fill="var(--lime)" opacity="0.85" />
+                  <circle cx="666" cy="516" r="4.5" fill="var(--lime)" />
+                  <circle cx="694" cy="516" r="4.5" fill="var(--lime)" />
+                  <!-- lanyard badge (payoff) -->
+                  <g id="badge" opacity="0">
+                    <rect x="664" y="556" width="34" height="44" rx="5" fill="#eef1f7" />
+                    <rect x="669" y="564" width="24" height="3" rx="1.5" fill="#9aa3b4" />
+                    <rect x="669" y="572" width="17" height="3" rx="1.5" fill="#9aa3b4" />
+                    <rect x="669" y="584" width="24" height="9" rx="2" fill="var(--lime)" />
+                  </g>
+                </g>
+
+                <!-- head -->
+                <g id="head">
+                  <rect x="666" y="470" width="30" height="34" rx="10" fill="#e08d63" />
+                  <rect x="620" y="360" width="122" height="122" rx="42" fill="var(--skin)" />
+                  <!-- beanie -->
+                  <path d="M620 406 A61 61 0 0 1 742 406 L742 414 L620 414 Z" fill="#5c6a80" />
+                  <rect x="616" y="406" width="130" height="17" rx="8" fill="#6b7a93" />
+                  <!-- pom is its own group so it can lag the head (overlap/follow-through) -->
+                  <g id="pom"><circle cx="681" cy="352" r="11" fill="var(--lime)" /></g>
+                  <!-- face -->
+                  <g id="eyes">
+                    <circle cx="659" cy="444" r="6" fill="#2a2f3a" />
+                    <circle cx="705" cy="444" r="6" fill="#2a2f3a" />
+                  </g>
+                  <path id="smile" d="M664 464 Q682 478 700 464" stroke="#2a2f3a" stroke-width="4"
+                        fill="none" stroke-linecap="round" />
+                </g>
+              </g>
+            </g>
+
+            <!-- DESK — in front of his body, behind his arms.
+                 The apron (660→692) is what hides his waist; his torso ends at 690 (664+26),
+                 so a thin plank would leave a sliver of torso poking out underneath it. -->
+            <g id="deskgrp">
+              <rect x="560" y="645" width="1140" height="15" rx="4" fill="#5c6a80" />
+              <rect x="560" y="660" width="1140" height="32" fill="#47536a" />
+              <rect x="560" y="660" width="1140" height="3" fill="#3c4658" />
+              <rect x="580" y="692" width="13" height="173" rx="3" fill="#47536a" />
+              <rect x="1666" y="692" width="13" height="173" rx="3" fill="#47536a" />
+              <!-- keyboard, on the surface, centred under both hands (palms span 623→738) -->
+              <rect x="606" y="630" width="150" height="15" rx="4" fill="#39424f" />
+              <rect x="610" y="633" width="142" height="4" rx="2" fill="#707f96" />
+              <rect x="610" y="639" width="142" height="3" rx="1.5" fill="#5b6a80" />
+              <!-- mug — at his right hand, clear of the elbow (which reaches x 788) -->
+              <rect x="820" y="612" width="30" height="33" rx="4" fill="#2fd4a8" />
+              <path d="M850 619 h9 a7 7 0 0 1 0 14 h-9" fill="none" stroke="#2fd4a8" stroke-width="4" />
+            </g>
+
+            <!-- ARMS — on top of the desk. Mirrors #char/#char-inner via .cx/.cy. -->
+            <g id="arms" class="cx">
+              <g id="arms-inner" class="cy">
+                <!-- hanging arms (walk). In FRONT of the torso: a front-view swing carries the
+                     hand ~30px laterally — more clearance than a shoulder has — so an arm drawn
+                     behind the body vanishes mid-stride. Far arm is darker for depth. -->
+                <g id="arm-l">
+                  <rect x="592" y="506" width="27" height="140" rx="13" fill="#4e5b6e" />
+                  <circle cx="605" cy="654" r="14" fill="#dd9269" />
+                </g>
+                <g id="arm-r">
+                  <rect x="743" y="506" width="27" height="140" rx="13" fill="#6b7a93" />
+                  <circle cx="756" cy="654" r="14" fill="var(--skin)" />
+                </g>
+
+                <!-- TYPING — both arms, hands side by side on the keys.
+                     NOT a full two-bone IK reach: from the front, a typist's forearm points
+                     away from camera and is almost entirely foreshortened. Solving it as a
+                     flat 185px arm to a hand only ~84px from the shoulder throws the elbow
+                     far outside the body (chicken wings). So: upper arm (83) hangs down and
+                     slightly out to a natural elbow, then a SHORT foreshortened forearm (60)
+                     comes in to the hand. Angles: -ve reaches down-right, +ve down-left.
+                     +26y sit shift is baked in — hand y=598 renders at 624, fingertips at 645. -->
+                <g id="arm-type" opacity="0">
+                  <!-- LEFT: shoulder (605,522) → elbow (585,603) → hand (645,598) -->
+                  <rect x="592" y="509" width="26" height="96" rx="13" fill="#4e5b6e"
+                        transform="rotate(13.9 605 522)" />
+                  <rect x="573" y="591" width="24" height="72" rx="12" fill="#586780"
+                        transform="rotate(-94.8 585 603)" />
+                  <circle cx="585" cy="603" r="12" fill="#586780" />
+                  <g id="hand-l">
+                    <rect x="623" y="588" width="44" height="21" rx="10" fill="#dd9269" />
+                    <rect id="fl1" x="629" y="605" width="7" height="14" rx="3.5" fill="#cf8760" />
+                    <rect id="fl2" x="639" y="605" width="7" height="14" rx="3.5" fill="#cf8760" />
+                    <rect id="fl3" x="649" y="605" width="7" height="14" rx="3.5" fill="#cf8760" />
+                  </g>
+                  <!-- RIGHT: shoulder (756,522) → elbow (776,603) → hand (716,598) -->
+                  <rect x="743" y="509" width="26" height="96" rx="13" fill="#6b7a93"
+                        transform="rotate(-13.9 756 522)" />
+                  <rect x="764" y="591" width="24" height="72" rx="12" fill="#75859f"
+                        transform="rotate(94.8 776 603)" />
+                  <circle cx="776" cy="603" r="12" fill="#75859f" />
+                  <g id="hand-r">
+                    <rect x="694" y="588" width="44" height="21" rx="10" fill="var(--skin)" />
+                    <rect id="fr1" x="700" y="605" width="7" height="14" rx="3.5" fill="#e8a075" />
+                    <rect id="fr2" x="710" y="605" width="7" height="14" rx="3.5" fill="#e8a075" />
+                    <rect id="fr3" x="720" y="605" width="7" height="14" rx="3.5" fill="#e8a075" />
+                  </g>
+                </g>
+
+                <!-- celebrate: rotate outward (-L / +R) so the arms clear the head rect (x 620–742) -->
+                <g id="arms-up" opacity="0">
+                  <rect x="616" y="372" width="28" height="152" rx="13" fill="#6b7a93"
+                        transform="rotate(-30 630 524)" />
+                  <circle cx="554" cy="392" r="15" fill="var(--skin)" />
+                  <rect x="718" y="372" width="28" height="152" rx="13" fill="#6b7a93"
+                        transform="rotate(30 732 524)" />
+                  <circle cx="808" cy="392" r="15" fill="var(--skin)" />
+                </g>
+              </g>
+            </g>
+          </svg>
+
+          <!-- captions -->
+          <div id="captions">
+            <div class="cap" id="cap-0" style="opacity: 0;">
+              <div class="cap-kick">01 / short-term</div>
+              <div class="cap-name">Short-Term</div>
+              <div class="cap-line">The live session — <b>current conversation context</b>, held in the context window.</div>
+            </div>
+            <div class="cap" id="cap-1" style="opacity: 0;">
+              <div class="cap-kick">02 / long-term</div>
+              <div class="cap-name">Long-Term</div>
+              <div class="cap-line">Across sessions — <b>preferences, facts, past experience</b>. The part that makes an agent feel personal.</div>
+            </div>
+            <div class="cap" id="cap-2" style="opacity: 0;">
+              <div class="cap-kick">03 / episodic</div>
+              <div class="cap-name">Episodic</div>
+              <div class="cap-line">Specific past events — <b>what happened, and how it turned out</b>. It learns from outcomes.</div>
+            </div>
+            <div class="cap" id="cap-3" style="opacity: 0;">
+              <div class="cap-kick">04 / semantic</div>
+              <div class="cap-name">Semantic</div>
+              <div class="cap-line">General knowledge and concepts — <b>facts, and how they relate</b>. The map, not the diary.</div>
+            </div>
+            <div class="cap" id="cap-4" style="opacity: 0;">
+              <div class="cap-kick">05 / procedural</div>
+              <div class="cap-name">Procedural</div>
+              <div class="cap-line">Skills and workflows — <b>how to actually do the task</b>. The steps, the process.</div>
+            </div>
+          </div>
+
+          <!-- payoff -->
+          <div id="payoff" style="opacity: 0;">
+            <div class="p-kick">the biggest misconception</div>
+            <div class="p-row" id="p-bad">
+              <span class="p-mark">✕</span>
+              <span class="p-txt">agent memory = chat history storage<span id="strike" style="transform: scaleX(0);"></span></span>
+            </div>
+            <div class="p-row" id="p-good">
+              <span class="p-mark">✓</span>
+              <span class="p-txt">agent memory = <b>structured information</b> that helps agents make better decisions</span>
+            </div>
+          </div>
+
+          <div class="grain"></div>
+          <div class="vignette"></div>
+        </div>
+
+        <!-- end card -->
+        <div id="endcard" style="opacity: 0;">
+          <div id="ec-logo">
+            <div id="ec-mark"><span>&gt;_</span></div>
+            <div id="ec-word">agent <i>memory</i></div>
+          </div>
+          <div id="ec-sub">five kinds · one architecture</div>
+          <div id="ec-chips">
+            <span class="ec-chip">short-term</span>
+            <span class="ec-chip">long-term</span>
+            <span class="ec-chip">episodic</span>
+            <span class="ec-chip">semantic</span>
+            <span class="ec-chip">procedural</span>
+          </div>
+          <div id="ec-cta">Follow @VipinAILabs</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      var D = 36;
+
+      /* ---------- confetti (built before timeline reads them) ---------- */
+      (function () {
+        var stage = document.getElementById("stage");
+        var frag = document.createDocumentFragment();
+        for (var i = 0; i < 26; i++) {
+          var c = document.createElement("div");
+          c.className = "confetti";
+          c.style.background = i % 3 === 0 ? "#8b7bff" : "#c6f24e";
+          /* spawn ABOVE the head (head top is y=360) so it falls past him, not onto his face */
+          c.style.left = 500 + ((i * 97) % 420) + "px";
+          c.style.top = 140 + ((i * 53) % 170) + "px";
+          c.style.opacity = "0";
+          frag.appendChild(c);
+        }
+        stage.appendChild(frag);
+      })();
+
+      /* ---------- camera: one slow push-in, the only camera move ---------- */
+      tl.fromTo("#progress", { scaleX: 0 }, { scaleX: 1, duration: D, ease: "none" }, 0);
+      tl.fromTo("#stage", { scale: 1 }, { scale: 1.065, duration: 31, ease: "none" }, 0);
+
+      /* ---------- 0–2.5  empty desk, idle prompt ---------- */
+      tl.to("#idle-cur", { opacity: 0, duration: 0.42, ease: "steps(1)", yoyo: true, repeat: 11 }, 0.3);
+      tl.fromTo("#glow-scr", { opacity: 0.32 }, { opacity: 0.55, duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: 13 }, 0);
+
+      /* ---------- 2.5–4.5  walk in ----------
+         A real stance/swing cycle, not a scissor. Every number below is DERIVED from
+         the leg geometry, so the foot cannot skate:
+
+         Stance is the whole trick. The hip advances at a constant 410px/s, so the
+         planted leg must sweep at constant angular-ish rate — `ease: "none"`. The old
+         `sine.inOut` swept the leg fastest at mid-stance while the hip moved evenly,
+         skating the foot ~16px per step. (Strictly the foot wants asin(linear); at
+         these angles linear-θ tracks it to within 0.4px, so "none" is exact enough.)
+
+         Stride, bob and start-x are all solved from LEG so they stay consistent:
+         a step is 2·LEG·sin(SWING), and the hip necessarily drops LEG·(1-cos(SWING))
+         at contact — that IS the bob, not an arbitrary sine. */
+      var LEG = 196;            // hip (640) → sole (836)
+      var WALK_X = 820;         // start offscreen-left; his arms span 592→770
+      var STEPS = 6;
+      var WALK_D = 2.0;
+      var SEG = WALK_D / STEPS;                                   // 0.333s per step
+      var SWING = Math.asin((WALK_X / STEPS / 2) / LEG) * 180 / Math.PI;   // ≈20.4°
+      var BOB = LEG * (1 - Math.cos((SWING * Math.PI) / 180));            // ≈12.3px
+      var KNEE = 40;
+
+      tl.set("#chair", { opacity: 1 }, 0);
+      tl.fromTo(".cx", { x: -WALK_X }, { x: 0, duration: WALK_D, ease: "none" }, 2.5);
+
+      /* one leg is planted while the other swings; `stanceFirst` sets the phase */
+      function hipKeys(stanceFirst) {
+        var ks = [];
+        for (var i = 0; i < STEPS; i++) {
+          var stance = i % 2 === 0 ? stanceFirst : !stanceFirst;
+          ks.push({
+            rotation: stance ? SWING : -SWING,   // +ve sweeps the foot BACK (SVG rotate is clockwise)
+            duration: SEG,
+            ease: stance ? "none" : "power2.inOut",
+          });
+        }
+        return ks;
+      }
+      /* knee stays straight through stance, bends to clear the ground through swing */
+      function kneeKeys(stanceFirst) {
+        var ks = [];
+        for (var i = 0; i < STEPS; i++) {
+          var stance = i % 2 === 0 ? stanceFirst : !stanceFirst;
+          if (stance) {
+            ks.push({ rotation: 0, duration: SEG });
+          } else {
+            ks.push({ rotation: KNEE, duration: SEG / 2, ease: "power2.out" });
+            ks.push({ rotation: 0, duration: SEG / 2, ease: "power2.in" });
+          }
+        }
+        return ks;
+      }
+
+      /* ankle cancels the hip so the sole stays level with the floor through stance.
+         Through swing it inherits the knee bend, which lifts the heel behind him —
+         which is what a real swing foot does anyway. */
+      function ankleKeys(stanceFirst) {
+        return hipKeys(stanceFirst).map(function (k) {
+          return { rotation: -k.rotation, duration: k.duration, ease: k.ease };
+        });
+      }
+
+      tl.set("#leg-f", { rotation: -SWING, svgOrigin: "660.5 640" }, 2.5);
+      tl.set("#leg-b", { rotation: SWING, svgOrigin: "701.5 640" }, 2.5);
+      tl.set("#knee-f", { rotation: 0, svgOrigin: "660.5 732" }, 2.5);
+      tl.set("#knee-b", { rotation: 0, svgOrigin: "701.5 732" }, 2.5);
+      tl.set("#ankle-f", { rotation: SWING, svgOrigin: "660.5 818" }, 2.5);
+      tl.set("#ankle-b", { rotation: -SWING, svgOrigin: "701.5 818" }, 2.5);
+      tl.to("#leg-f", { keyframes: hipKeys(true) }, 2.5);
+      tl.to("#leg-b", { keyframes: hipKeys(false) }, 2.5);
+      tl.to("#knee-f", { keyframes: kneeKeys(true) }, 2.5);
+      tl.to("#knee-b", { keyframes: kneeKeys(false) }, 2.5);
+      tl.to("#ankle-f", { keyframes: ankleKeys(true) }, 2.5);
+      tl.to("#ankle-b", { keyframes: ankleKeys(false) }, 2.5);
+
+      /* body is LOWEST at contact (legs splayed) and highest mid-stance (leg vertical) */
+      tl.fromTo(".cy", { y: BOB }, { y: 0, duration: SEG / 2, ease: "sine.inOut", yoyo: true, repeat: STEPS * 2 - 1 }, 2.5);
+
+      /* arms swing once per two steps, opposite the same-side leg */
+      tl.fromTo("#arm-r", { rotation: -14, svgOrigin: "756.5 520" }, { rotation: 14, duration: SEG, ease: "sine.inOut", yoyo: true, repeat: STEPS - 1 }, 2.5);
+      tl.fromTo("#arm-l", { rotation: 14, svgOrigin: "605.5 520" }, { rotation: -14, duration: SEG, ease: "sine.inOut", yoyo: true, repeat: STEPS - 1 }, 2.5);
+
+      /* OVERLAP: the pom trails the bob — it hangs low while the body rises, and
+         floats high while the body drops. Quarter-cycle offset = a lag. */
+      tl.fromTo("#pom", { y: 4 }, { y: -4, duration: SEG / 2, ease: "sine.inOut", yoyo: true, repeat: STEPS * 2 - 2 }, 2.5 + SEG / 4);
+
+      /* ---------- 4.5–5.4  sit down ---------- */
+      tl.to("#leg-f, #leg-b", { rotation: 0, duration: 0.2, ease: "power2.out" }, 4.5);
+      tl.to("#knee-f, #knee-b", { rotation: 0, duration: 0.2, ease: "power2.out" }, 4.5);
+      tl.to("#ankle-f, #ankle-b", { rotation: 0, duration: 0.2, ease: "power2.out" }, 4.5);
+      tl.to("#arm-r, #arm-l", { rotation: 0, duration: 0.24, ease: "power2.out" }, 4.5);
+      /* ANTICIPATION: he straightens out of the last contact and rises before dropping.
+         The BOB→-6 rise is exactly the hip lift from straightening the legs, so his
+         feet stay on the floor through it. */
+      tl.to(".cy", { y: -6, duration: 0.2, ease: "power2.out" }, 4.5);
+      /* back.out overshoots past the seat and settles — reads as weight landing */
+      tl.to(".cy", { y: 26, duration: 0.62, ease: "back.out(1.5)" }, 4.7);
+      /* FOLLOW-THROUGH: head and pom lag the torso's drop, then spring and settle.
+         The pom is loosest, so it overshoots furthest and rings longest. */
+      tl.fromTo("#head", { y: -7 }, { y: 0, duration: 0.5, ease: "elastic.out(1, 0.5)", immediateRender: false }, 4.98);
+      tl.fromTo("#pom", { y: -10 }, { y: 0, duration: 0.8, ease: "elastic.out(1, 0.32)", immediateRender: false }, 4.95);
+      tl.to("#legs-stand", { opacity: 0, duration: 0.14, ease: "steps(1)" }, 4.85);
+      tl.to("#legs-sit", { opacity: 1, duration: 0.14, ease: "steps(1)" }, 4.85);
+      /* both hanging arms give way to the two-armed typing pose */
+      tl.to("#arm-r, #arm-l", { opacity: 0, duration: 0.18, ease: "power1.out" }, 5.05);
+      tl.to("#arm-type", { opacity: 1, duration: 0.22, ease: "power1.out" }, 5.15);
+
+      /* ---------- typing: fingers tap the keys from sit (5.6) until he stands (26.5) ----------
+         Each finger gets its own duration + repeatDelay so the three never sync into a
+         mechanical pulse — the irregularity is what reads as typing. */
+      var FINGERS = [
+        { sel: "#fl1", dur: 0.075, gap: 0.09, reps: 127, at: 5.60 },
+        { sel: "#fl2", dur: 0.080, gap: 0.06, reps: 149, at: 5.68 },
+        { sel: "#fl3", dur: 0.070, gap: 0.11, reps: 116, at: 5.63 },
+        { sel: "#fr1", dur: 0.070, gap: 0.10, reps: 122, at: 5.66 },
+        { sel: "#fr2", dur: 0.078, gap: 0.07, reps: 140, at: 5.61 },
+        { sel: "#fr3", dur: 0.082, gap: 0.12, reps: 106, at: 5.72 },
+      ];
+      FINGERS.forEach(function (f) {
+        tl.to(f.sel, { y: 4, duration: f.dur, ease: "power1.inOut", yoyo: true, repeat: f.reps, repeatDelay: f.gap }, f.at);
+      });
+      /* wrists ride the taps, slightly out of phase with each other */
+      tl.to("#hand-l", { y: -1.6, duration: 0.34, ease: "sine.inOut", yoyo: true, repeat: 60 }, 5.60);
+      tl.to("#hand-r", { y: -1.6, duration: 0.29, ease: "sine.inOut", yoyo: true, repeat: 70 }, 5.72);
+
+      /* ---------- idle life: breathing + blinks ---------- */
+      tl.fromTo("#head", { y: 0 }, { y: -2.5, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 12, immediateRender: false }, 5.6);
+      [3.4, 6.3, 10.6, 15.3, 19.8, 24.4, 29.2].forEach(function (bt) {
+        tl.to("#eyes", { scaleY: 0.12, svgOrigin: "682 444", duration: 0.07, ease: "power1.inOut", yoyo: true, repeat: 1 }, bt);
+      });
+
+      /* ---------- 5.6–7.2  search ---------- */
+      tl.to("#scr-idle", { opacity: 0, duration: 0.25, ease: "power2.out" }, 5.5);
+      tl.to("#scr-search", { opacity: 1, duration: 0.25, ease: "power2.out" }, 5.6);
+      tl.from(".searchbar", { scaleY: 0.4, autoAlpha: 0, duration: 0.3, ease: "back.out(1.7)", transformOrigin: "center" }, 5.6);
+      tl.fromTo("#q-text", { width: 0 }, { width: 128, duration: 0.9, ease: "steps(15)" }, 6.0);
+
+      /* ---------- 7.2–9.6  the grey noise ---------- */
+      tl.from(".r-grey", { x: -18, autoAlpha: 0, duration: 0.34, ease: "power2.out", stagger: 0.42 }, 7.2);
+
+      /* ---------- 9.6–11  the one real answer ---------- */
+      tl.from("#res-hit", { x: -18, autoAlpha: 0, duration: 0.34, ease: "power2.out" }, 9.4);
+      tl.fromTo("#res-hit", { scale: 1 }, { scale: 1.045, duration: 0.28, ease: "back.out(2.4)", yoyo: true, repeat: 1, transformOrigin: "left center" }, 9.9);
+      tl.to(".r-grey", { opacity: 0.32, duration: 0.4, ease: "power2.out" }, 9.9);
+      tl.fromTo("#glow-scr", { scale: 1 }, { scale: 1.22, duration: 0.5, ease: "power2.out" }, 9.9);
+      tl.to("#res-hit", { scale: 0.97, duration: 0.1, ease: "power2.in", yoyo: true, repeat: 1, transformOrigin: "left center" }, 10.7);
+      /* he notices it */
+      tl.fromTo("#head", { rotation: 0 }, { rotation: -4, svgOrigin: "681 480", duration: 0.22, ease: "back.out(2.2)", yoyo: true, repeat: 1, immediateRender: false }, 9.9);
+
+      /* ---------- 11.2–12  screen becomes the system ---------- */
+      tl.to("#scr-search", { opacity: 0, duration: 0.28, ease: "power2.in" }, 11.2);
+      tl.to("#scr-lab", { opacity: 1, duration: 0.3, ease: "power2.out" }, 11.4);
+      tl.from("#scr-lab", { scale: 1.06, duration: 0.5, ease: "power3.out", transformOrigin: "center" }, 11.4);
+      tl.from(".rail .tag", { autoAlpha: 0, x: -10, duration: 0.3, ease: "power2.out" }, 11.6);
+      tl.from(".ringwrap", { autoAlpha: 0, duration: 0.3, ease: "power2.out" }, 11.7);
+      tl.from(".row", { autoAlpha: 0, x: -8, duration: 0.25, ease: "power2.out", stagger: 0.06 }, 11.8);
+      tl.from(".center .bar", { scaleX: 0, duration: 0.3, ease: "power2.out", stagger: 0.05, transformOrigin: "left center" }, 11.9);
+
+      /* ---------- 12–26  the five types build ---------- */
+      var TYPES = [
+        { kick: "MEMORY · 01 OF 05", title: "Short-Term",  struct: '{\n  scope: "session",\n  holds: "turns",\n  bounded_by: ctx\n}' },
+        { kick: "MEMORY · 02 OF 05", title: "Long-Term",   struct: '{\n  scope: "forever",\n  holds: "prefs",\n  keyed_by: user\n}' },
+        { kick: "MEMORY · 03 OF 05", title: "Episodic",    struct: '{\n  scope: "events",\n  holds: "outcomes",\n  ordered_by: time\n}' },
+        { kick: "MEMORY · 04 OF 05", title: "Semantic",    struct: '{\n  scope: "concepts",\n  holds: "relations",\n  shaped_as: graph\n}' },
+        { kick: "MEMORY · 05 OF 05", title: "Procedural",  struct: '{\n  scope: "skills",\n  holds: "workflows",\n  runs_as: steps\n}' },
+      ];
+      /* clamp to the .term container width — over-shooting finishes the wipe early,
+         under-shooting would clip the line forever */
+      var TERM_W = [205, 205, 205, 205, 205];
+
+      tl.set(".t-l", { width: 0 }, 0);
+
+      for (var i = 0; i < 5; i++) {
+        var t = 12 + i * 2.8;
+
+        /* caption — the readable beat */
+        tl.fromTo("#cap-" + i, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: "power2.out" }, t);
+        tl.from("#cap-" + i + " .cap-kick", { x: -16, autoAlpha: 0, duration: 0.34, ease: "power2.out" }, t);
+        tl.from("#cap-" + i + " .cap-name", { y: 26, autoAlpha: 0, duration: 0.42, ease: "power3.out" }, t + 0.1);
+        tl.from("#cap-" + i + " .cap-line", { y: 16, autoAlpha: 0, duration: 0.4, ease: "power2.out" }, t + 0.28);
+        if (i < 4) tl.to("#cap-" + i, { autoAlpha: 0, duration: 0.26, ease: "power2.in" }, t + 2.52);
+
+        /* centre pane swaps to this type */
+        tl.set("#c-kick", { innerText: TYPES[i].kick }, t + 0.1);
+        tl.set("#c-title", { innerText: TYPES[i].title }, t + 0.1);
+        tl.set("#c-struct", { innerText: TYPES[i].struct }, t + 0.1);
+        /* fromTo + immediateRender:false — five tweens share #c-title, and a from()
+           would stamp autoAlpha:0 at build and re-assert it on every seek */
+        tl.fromTo("#c-title", { y: 8, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.26, ease: "power2.out", immediateRender: false }, t + 0.1);
+
+        /* rail row ticks lime */
+        tl.set("#row-" + i, { className: "row on" }, t + 0.45);
+        tl.fromTo("#row-" + i, { scale: 1 }, { scale: 1.09, duration: 0.16, ease: "back.out(3)", yoyo: true, repeat: 1, transformOrigin: "left center" }, t + 0.45);
+
+        /* terminal line types out */
+        tl.fromTo("#t-" + i, { width: 0 }, { width: TERM_W[i], duration: 0.6, ease: "steps(14)" }, t + 0.6);
+
+        /* ring fills */
+        tl.to("#ring", { strokeDashoffset: 131.95 * (1 - (i + 1) / 5), duration: 0.5, ease: "power2.out" }, t + 0.5);
+        tl.set("#ring-pct", { innerText: (i + 1) * 20 + "%" }, t + 0.9);
+
+        /* he reacts */
+        /* small — the hand must stay planted on the keys */
+        tl.fromTo("#arm-type", { y: 0 }, { y: -2, duration: 0.1, ease: "power2.inOut", yoyo: true, repeat: 1, immediateRender: false }, t + 0.62);
+      }
+
+      /* ---------- 26.5–31  the flip ---------- */
+      tl.to("#cap-4", { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, 26.3);
+      tl.to("#scr-dim", { opacity: 1, duration: 0.5, ease: "power2.out" }, 26.4);
+
+      /* he stands and celebrates.
+         ANTICIPATION: he sinks into the chair before pushing up out of it. */
+      tl.to(".cy", { y: 32, duration: 0.16, ease: "power2.in" }, 26.34);
+      tl.to("#arm-type", { opacity: 0, duration: 0.12, ease: "steps(1)" }, 26.5);
+      tl.to("#arm-l", { opacity: 0, duration: 0.12, ease: "steps(1)" }, 26.5);
+      tl.to("#arms-up", { opacity: 1, duration: 0.12, ease: "steps(1)" }, 26.5);
+      tl.to(".cy", { y: -4, duration: 0.34, ease: "back.out(2)" }, 26.5);
+      tl.to("#legs-sit", { opacity: 0, duration: 0.12, ease: "steps(1)" }, 26.5);
+      tl.to("#legs-stand", { opacity: 1, duration: 0.12, ease: "steps(1)" }, 26.5);
+      tl.to("#badge", { opacity: 1, duration: 0.2, ease: "power2.out" }, 26.7);
+      tl.fromTo(".cy", { y: -4 }, { y: -22, duration: 0.42, ease: "sine.inOut", yoyo: true, repeat: 5, immediateRender: false }, 26.9);
+      tl.to("#smile", { attr: { d: "M660 462 Q682 484 704 462" }, duration: 0.3, ease: "power2.out" }, 26.6);
+      /* FOLLOW-THROUGH: pom whips as he shoots up, then rides the celebration bounce */
+      tl.fromTo("#pom", { y: 11 }, { y: 0, duration: 0.6, ease: "elastic.out(1, 0.3)", immediateRender: false }, 26.6);
+      tl.fromTo("#pom", { y: 0 }, { y: 5, duration: 0.42, ease: "sine.inOut", yoyo: true, repeat: 4, immediateRender: false }, 27.11);
+
+      /* confetti */
+      /* stagger must exceed one frame (16.7ms @60) or every piece fires on the same
+         frame and `from: "random"` does nothing — 0.012 was 0.36 frames @30. */
+      tl.fromTo(".confetti",
+        { opacity: 0, y: 0, x: 0, rotation: 0 },
+        { opacity: 1, duration: 0.18, ease: "power2.out", stagger: { each: 0.03, from: "random" } }, 26.5);
+      tl.to(".confetti", {
+        y: function (i) { return 460 + ((i * 41) % 260); },
+        x: function (i) { return -170 + ((i * 67) % 340); },
+        rotation: function (i) { return (i % 2 ? 1 : -1) * (220 + ((i * 31) % 260)); },
+        duration: 3.0, ease: "power1.in", stagger: { each: 0.03, from: "random" },
+      }, 26.6);
+      tl.to(".confetti", { opacity: 0, duration: 0.7, ease: "power2.in" }, 28.6);
+
+      /* the card */
+      tl.to("#payoff", { opacity: 1, duration: 0.3, ease: "power2.out" }, 26.8);
+      tl.from("#payoff", { y: 34, scale: 0.95, duration: 0.5, ease: "back.out(1.5)", transformOrigin: "center" }, 26.8);
+      tl.from("#payoff .p-kick", { autoAlpha: 0, duration: 0.3, ease: "power2.out" }, 27.0);
+      tl.from("#p-bad", { x: 22, autoAlpha: 0, duration: 0.4, ease: "power2.out" }, 27.2);
+      tl.fromTo("#strike", { scaleX: 0 }, { scaleX: 1, duration: 0.42, ease: "power2.inOut" }, 27.9);
+      tl.from("#p-good", { x: 22, autoAlpha: 0, duration: 0.45, ease: "power3.out" }, 28.5);
+      tl.fromTo("#p-good .p-mark", { scale: 0.3 }, { scale: 1, duration: 0.45, ease: "back.out(2.6)", transformOrigin: "center" }, 28.6);
+      tl.fromTo("#glow-b", { opacity: 0.5 }, { opacity: 0.9, duration: 0.7, ease: "power2.out" }, 28.5);
+
+      /* ---------- 31–36  end card ---------- */
+      tl.to("#endcard", { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 30.9);
+      tl.from("#ec-mark", { scale: 0.4, rotation: -14, autoAlpha: 0, duration: 0.5, ease: "back.out(2)", transformOrigin: "center" }, 31.3);
+      tl.from("#ec-word", { x: -22, autoAlpha: 0, duration: 0.45, ease: "power3.out" }, 31.5);
+      tl.from("#ec-sub", { y: 14, autoAlpha: 0, duration: 0.4, ease: "power2.out" }, 31.8);
+      tl.from(".ec-chip", { y: 22, scale: 0.7, autoAlpha: 0, duration: 0.36, ease: "back.out(1.9)", stagger: 0.08 }, 32.0);
+      tl.from("#ec-cta", { y: 20, autoAlpha: 0, duration: 0.4, ease: "power3.out" }, 32.6);
+      tl.to("#ec-cta", { scale: 1.06, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 3, transformOrigin: "center" }, 33.1);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,221 @@
+{
+  "typography": [
+    {
+      "role": "display",
+      "fontFamily": "anthropicSans",
+      "fontSize": "52px",
+      "fontWeight": "700",
+      "lineHeight": "57.2px",
+      "letterSpacing": "normal",
+      "color": "#141413",
+      "sampleText": "Introducing Claude Sonnet 5"
+    },
+    {
+      "role": "heading",
+      "fontFamily": "anthropicSans",
+      "fontSize": "32px",
+      "fontWeight": "600",
+      "lineHeight": "38.4px",
+      "letterSpacing": "normal",
+      "color": "#141413",
+      "sampleText": "Working with Claude Sonnet 5"
+    },
+    {
+      "role": "heading-4",
+      "fontFamily": "anthropicSans",
+      "fontSize": "25px",
+      "fontWeight": "600",
+      "lineHeight": "30px",
+      "letterSpacing": "normal",
+      "color": "#141413",
+      "sampleText": "Footnotes"
+    },
+    {
+      "role": "heading-3",
+      "fontFamily": "anthropicSans",
+      "fontSize": "19px",
+      "fontWeight": "600",
+      "lineHeight": "22.8px",
+      "letterSpacing": "normal",
+      "color": "#141413",
+      "sampleText": "Redeploying Fable 5"
+    },
+    {
+      "role": "body",
+      "fontFamily": "anthropicSerif",
+      "fontSize": "17px",
+      "fontWeight": "400",
+      "lineHeight": "26.35px",
+      "letterSpacing": "normal",
+      "color": "#141413",
+      "sampleText": "Claude Sonnet 5 is built to be the most agentic Sonnet model"
+    },
+    {
+      "role": "code",
+      "fontFamily": "jetBrainsMono",
+      "fontSize": "17px",
+      "fontWeight": "400",
+      "lineHeight": "26.35px",
+      "letterSpacing": "normal",
+      "color": "#D97757",
+      "sampleText": "claude-sonnet-5"
+    },
+    {
+      "role": "link",
+      "fontFamily": "anthropicSerif",
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "lineHeight": "20px",
+      "letterSpacing": "-0.16px",
+      "color": "#FFFFFF",
+      "sampleText": "Skip to main content"
+    },
+    {
+      "role": "body-small",
+      "fontFamily": "anthropicSans",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "16.8px",
+      "letterSpacing": "0.15px",
+      "color": "#5E5D59",
+      "sampleText": "Scores for Sonnet 5 on a variety of evaluations compared to "
+    },
+    {
+      "role": "heading-3",
+      "fontFamily": "anthropicSans",
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "lineHeight": "16.8px",
+      "letterSpacing": "normal",
+      "color": "#FAF9F5",
+      "sampleText": "Products"
+    }
+  ],
+  "spacing": {
+    "observed": [
+      4,
+      6,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96,
+      196
+    ],
+    "baseUnit": 8
+  },
+  "radius": [
+    "0px 0px 16px 16px",
+    "8px",
+    "16px",
+    "100px"
+  ],
+  "shadows": [],
+  "buttons": [
+    {
+      "label": "Agentic search",
+      "background": "#141413",
+      "color": "#FAF9F5",
+      "padding": "2px 12px 4px",
+      "borderRadius": "100px",
+      "border": "1px solid rgb(20, 20, 19)",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "28px"
+    },
+    {
+      "label": "Agentic computer use",
+      "background": "transparent",
+      "color": "#141413",
+      "padding": "2px 12px 4px",
+      "borderRadius": "100px",
+      "border": "1px solid rgb(20, 20, 19)",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "28px"
+    },
+    {
+      "label": "button",
+      "background": "transparent",
+      "color": "#101010",
+      "padding": "8px",
+      "borderRadius": "8px",
+      "border": "1px solid rgb(209, 207, 197)",
+      "boxShadow": "none",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "height": "36px"
+    },
+    {
+      "label": "Read more",
+      "background": "transparent",
+      "color": "#5E5D59",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "border": "0px none rgb(94, 93, 89)",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "21px"
+    }
+  ],
+  "cards": [
+    {
+      "label": "card",
+      "background": "transparent",
+      "color": "#141413",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "border": "0px none rgb(20, 20, 19)",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "7823.72px"
+    }
+  ],
+  "nav": {
+    "label": "navigation",
+    "background": "#FAF9F5",
+    "color": "#0F0F0E",
+    "padding": "16px 0px",
+    "borderRadius": "0px",
+    "border": "0px none rgb(15, 15, 14)",
+    "boxShadow": "none",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "height": "68px"
+  },
+  "chips": [],
+  "statCells": [],
+  "tabs": [
+    {
+      "label": "Agentic search",
+      "background": "#141413",
+      "color": "#FAF9F5",
+      "padding": "2px 12px 4px",
+      "borderRadius": "100px",
+      "border": "1px solid rgb(20, 20, 19)",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "28px"
+    },
+    {
+      "label": "Agentic computer use",
+      "background": "transparent",
+      "color": "#141413",
+      "padding": "2px 12px 4px",
+      "borderRadius": "100px",
+      "border": "1px solid rgb(20, 20, 19)",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "28px"
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "files": [
+    {
+      "file": "AnthropicMono_Italic_Web-s.p.0a6clcalc57jy.woff2",
+      "family": "Anthropic Mono Web",
+      "rawFamily": "Anthropic Mono Web",
+      "subfamily": "Italic",
+      "postscript": "AnthropicMonoWebWeb-RegularItalic",
+      "weight": 400,
+      "style": "italic",
+      "variationAxes": [
+        "wght"
+      ],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "AnthropicMono_Roman_Web-s.p.0dvv1q62z~ge1.woff2",
+      "family": "Anthropic Mono Web",
+      "rawFamily": "Anthropic Mono Web",
+      "subfamily": "Regular",
+      "postscript": "AnthropicMonoWebWeb-Regular",
+      "weight": 400,
+      "style": "normal",
+      "variationAxes": [
+        "wght"
+      ],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "AnthropicSans_Italic_Web-s.p.0nrgm.g8~ach1.woff2",
+      "family": "Anthropic Sans Web Text",
+      "rawFamily": "Anthropic Sans Web Text",
+      "subfamily": "Italic",
+      "postscript": "AnthropicSansWebWeb-TextRegularItalic",
+      "weight": 400,
+      "style": "italic",
+      "variationAxes": [
+        "wght",
+        "opsz"
+      ],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "AnthropicSans_Roman_Web-s.p.0g0iw7wqvowb5.woff2",
+      "family": "Anthropic Sans Web Text",
+      "rawFamily": "Anthropic Sans Web Text",
+      "subfamily": "Regular",
+      "postscript": "AnthropicSansWebWeb-TextRegular",
+      "weight": 400,
+      "style": "normal",
+      "variationAxes": [
+        "wght",
+        "opsz"
+      ],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "AnthropicSerif_Italic_Web-s.p.0gh_wrgthn62t.woff2",
+      "family": "Anthropic Serif Web Text",
+      "rawFamily": "Anthropic Serif Web Text Light",
+      "subfamily": "Italic",
+      "postscript": "AnthropicSerifWebWeb-TextLightItalic",
+      "weight": 300,
+      "style": "italic",
+      "variationAxes": [
+        "wght",
+        "opsz"
+      ],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "AnthropicSerif_Roman_Web-s.p.0974051x8mlf0.woff2",
+      "family": "Anthropic Serif Web Text",
+      "rawFamily": "Anthropic Serif Web Text Light",
+      "subfamily": "Regular",
+      "postscript": "AnthropicSerifWebWeb-TextLight",
+      "weight": 300,
+      "style": "normal",
+      "variationAxes": [
+        "wght",
+        "opsz"
+      ],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "Copernicus_Book-s.p.05o-np3qymnod.woff2",
+      "family": "Copyright Labor and Wait",
+      "rawFamily": "Copyright Labor and Wait",
+      "subfamily": "Not for desktop use",
+      "postscript": "Copyright-Labor-and-Wait",
+      "weight": 400,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "Copernicus_Medium-s.p.0sy5~fr0eyl7z.woff2",
+      "family": "Copyright Labor and Wait",
+      "rawFamily": "Copyright Labor and Wait",
+      "subfamily": "Not for desktop use",
+      "postscript": "Copyright-Labor-and-Wait",
+      "weight": 500,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "JetBrainsMono_VF-s.p.16iwkfzw7limt.ttf",
+      "family": "JetBrains Mono",
+      "rawFamily": "JetBrains Mono",
+      "subfamily": "Regular",
+      "postscript": "JetBrainsMono-Regular",
+      "weight": 400,
+      "style": "normal",
+      "variationAxes": [
+        "wght"
+      ],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "StyreneA_MediumItalic_Web-s.p.06znirukso.x8.woff2",
+      "family": ".",
+      "rawFamily": ".",
+      "subfamily": "",
+      "postscript": "",
+      "weight": 500,
+      "style": "italic",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "StyreneA_Medium_Web-s.p.0nn3owxanef3s.woff2",
+      "family": ".",
+      "rawFamily": ".",
+      "subfamily": "",
+      "postscript": "",
+      "weight": 500,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "StyreneA_RegularItalic_Web-s.p.0h2r1lbzpvtde.woff2",
+      "family": ".",
+      "rawFamily": ".",
+      "subfamily": "",
+      "postscript": "",
+      "weight": 400,
+      "style": "italic",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "StyreneA_Regular_Web-s.p.142iitxco7zvn.woff2",
+      "family": ".",
+      "rawFamily": ".",
+      "subfamily": "",
+      "postscript": "",
+      "weight": 400,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "StyreneB_Medium_Web-s.p.09njtiix1t5ud.woff2",
+      "family": ".",
+      "rawFamily": ".",
+      "subfamily": "",
+      "postscript": "",
+      "weight": 500,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "StyreneB_Regular_Web-s.p.0judbpsl6eyx2.woff2",
+      "family": ".",
+      "rawFamily": ".",
+      "subfamily": "",
+      "postscript": "",
+      "weight": 400,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "TiemposText_Medium-s.p.0~u0~bacwkeeb.woff2",
+      "family": "Tiempos Text",
+      "rawFamily": "Tiempos Text Medium",
+      "subfamily": "Regular",
+      "postscript": "TiemposText-Medium",
+      "weight": 500,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "TiemposText_MediumItalic-s.p.0ijezcyebrwsd.woff2",
+      "family": "Tiempos Text",
+      "rawFamily": "Tiempos Text Medium",
+      "subfamily": "Italic",
+      "postscript": "TiemposText-MediumItalic",
+      "weight": 500,
+      "style": "italic",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "TiemposText_Regular-s.p.0w24c-~q~094g.woff2",
+      "family": "Tiempos Text",
+      "rawFamily": "Tiempos Text Regular",
+      "subfamily": "Regular",
+      "postscript": "TiemposText-Regular",
+      "weight": 400,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "TiemposText_RegularItalic-s.p.0rf70lcidbxth.woff2",
+      "family": "Tiempos Text",
+      "rawFamily": "Tiempos Text Regular",
+      "subfamily": "Italic",
+      "postscript": "TiemposText-RegularItalic",
+      "weight": 400,
+      "style": "italic",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    }
+  ],
+  "families": [
+    {
+      "family": ".",
+      "weights": [
+        400,
+        500
+      ],
+      "variable": false,
+      "fileCount": 6,
+      "files": [
+        "StyreneA_MediumItalic_Web-s.p.06znirukso.x8.woff2",
+        "StyreneA_Medium_Web-s.p.0nn3owxanef3s.woff2",
+        "StyreneA_RegularItalic_Web-s.p.0h2r1lbzpvtde.woff2",
+        "StyreneA_Regular_Web-s.p.142iitxco7zvn.woff2",
+        "StyreneB_Medium_Web-s.p.09njtiix1t5ud.woff2",
+        "StyreneB_Regular_Web-s.p.0judbpsl6eyx2.woff2"
+      ]
+    },
+    {
+      "family": "Anthropic Mono Web",
+      "weights": [
+        400
+      ],
+      "variable": true,
+      "fileCount": 2,
+      "files": [
+        "AnthropicMono_Italic_Web-s.p.0a6clcalc57jy.woff2",
+        "AnthropicMono_Roman_Web-s.p.0dvv1q62z~ge1.woff2"
+      ]
+    },
+    {
+      "family": "Anthropic Sans Web Text",
+      "weights": [
+        400
+      ],
+      "variable": true,
+      "fileCount": 2,
+      "files": [
+        "AnthropicSans_Italic_Web-s.p.0nrgm.g8~ach1.woff2",
+        "AnthropicSans_Roman_Web-s.p.0g0iw7wqvowb5.woff2"
+      ]
+    },
+    {
+      "family": "Anthropic Serif Web Text",
+      "weights": [
+        300
+      ],
+      "variable": true,
+      "fileCount": 2,
+      "files": [
+        "AnthropicSerif_Italic_Web-s.p.0gh_wrgthn62t.woff2",
+        "AnthropicSerif_Roman_Web-s.p.0974051x8mlf0.woff2"
+      ]
+    },
+    {
+      "family": "Copyright Labor and Wait",
+      "weights": [
+        400,
+        500
+      ],
+      "variable": false,
+      "fileCount": 2,
+      "files": [
+        "Copernicus_Book-s.p.05o-np3qymnod.woff2",
+        "Copernicus_Medium-s.p.0sy5~fr0eyl7z.woff2"
+      ]
+    },
+    {
+      "family": "JetBrains Mono",
+      "weights": [
+        400
+      ],
+      "variable": true,
+      "fileCount": 1,
+      "files": [
+        "JetBrainsMono_VF-s.p.16iwkfzw7limt.ttf"
+      ]
+    },
+    {
+      "family": "Tiempos Text",
+      "weights": [
+        400,
+        500
+      ],
+      "variable": false,
+      "fileCount": 4,
+      "files": [
+        "TiemposText_Medium-s.p.0~u0~bacwkeeb.woff2",
+        "TiemposText_MediumItalic-s.p.0ijezcyebrwsd.woff2",
+        "TiemposText_Regular-s.p.0w24c-~q~094g.woff2",
+        "TiemposText_RegularItalic-s.p.0rf70lcidbxth.woff2"
+      ]
+    }
+  ],
+  "unidentified": [],
+  "meta": {
+    "generatedAt": "2026-07-02T06:08:00.593Z",
+    "tool": "fontkit"
+  }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root { --bg: #0a0e16; --bg-2: #131a26; --ink: #eaf2fb; --docker: #2496ed; --ok: #2ee6a6; --muted: #7e8aa0; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      .wrap { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+        background:
+          radial-gradient(circle at 80% 14%, rgba(36,150,237,0.30), transparent 44%),
+          radial-gradient(circle at 16% 90%, rgba(46,230,166,0.14), transparent 44%),
+          var(--bg); }
+      .grain { position: absolute; inset: 0; z-index: 5; opacity: 0.14; mix-blend-mode: overlay;
+        background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1.2px), radial-gradient(rgba(0,0,0,0.18) 1px, transparent 1.2px);
+        background-size: 3px 3px, 5px 5px; }
+      .vignette { position: absolute; inset: 0; z-index: 4; background: radial-gradient(ellipse at center, transparent 46%, rgba(0,0,0,0.62) 100%); }
+      .content { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); z-index: 6;
+        display: flex; flex-direction: column; align-items: center; text-align: center; gap: 34px; padding: 0 80px; }
+      .kick { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 36px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+      .shrug { font-size: 150px; line-height: 0.9; }
+      .quote { font-family: "Space Grotesk", sans-serif; font-weight: 700; line-height: 0.98; letter-spacing: -0.02em; color: var(--ink); font-size: 104px; }
+      .quote .d { color: var(--docker); }
+      .whale { font-size: 150px; }
+      .docker { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 150px; color: var(--docker); letter-spacing: -0.02em; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="vignette"></div>
+      <div class="grain"></div>
+      <div class="content">
+        <div class="kick">every dev, ever 😅</div>
+        <div class="shrug">🤷‍♂️</div>
+        <div class="quote">"It works on<br /><span class="d">MY machine</span>"</div>
+        <div class="whale">🐳</div>
+        <div class="docker">DOCKER</div>
+      </div>
+    </div>
+  </body>
+</html>

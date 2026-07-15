@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0c10;
+        --ink: #eef1f7;
+        --accent: #8b7bff;
+        --lime: #c6f24e;
+        --muted: #6b7385;
+        --slate: #5c6a80;
+        --skin: #f2a97e;
+        --red: #ff5d6c;
+        --font-display: "Space Grotesk", sans-serif;
+        --font-data: "JetBrains Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--ink); }
+      .glow { position: absolute; border-radius: 50%; filter: blur(150px); }
+      .grain { position: absolute; inset: 0; opacity: 0.12; mix-blend-mode: overlay; z-index: 9;
+        background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1.2px), radial-gradient(rgba(0,0,0,0.16) 1px, transparent 1.2px);
+        background-size: 3px 3px, 5px 5px; }
+      .vignette { position: absolute; inset: 0; z-index: 8;
+        background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0,0,0,0.7) 100%); }
+      .wrap { position: absolute; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 34px; z-index: 10; padding: 90px; }
+      .kick { font-family: var(--font-data); font-weight: 700; font-size: 30px; letter-spacing: 0.3em;
+        text-transform: uppercase; color: var(--accent); }
+      h1 { font-family: var(--font-display); font-weight: 700; font-size: 158px; line-height: 0.94;
+        letter-spacing: -0.03em; text-align: center; }
+      h1 i { font-style: normal; color: var(--lime); }
+      .chips { display: flex; gap: 14px; margin-top: 6px; }
+      .chip { font-family: var(--font-data); font-weight: 700; font-size: 25px; color: var(--lime);
+        border: 1px solid rgba(198, 242, 78, 0.32); background: rgba(198, 242, 78, 0.07);
+        padding: 14px 26px; border-radius: 12px; }
+      .flip { display: flex; flex-direction: column; gap: 12px; margin-top: 26px; align-items: flex-start; }
+      .frow { display: flex; align-items: center; gap: 16px; font-family: var(--font-display);
+        font-weight: 500; font-size: 36px; }
+      .frow .m { font-size: 38px; font-weight: 700; width: 34px; }
+      .bad .m { color: var(--red); }
+      .bad .t { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 3px; }
+      .good .m { color: var(--lime); }
+      .good .t { color: var(--ink); }
+      .good .t b { color: var(--lime); }
+      .handle { position: absolute; bottom: 54px; left: 0; right: 0; text-align: center; z-index: 11;
+        font-family: var(--font-data); font-weight: 700; font-size: 26px;
+        letter-spacing: 0.16em; color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div class="glow" style="width: 1000px; height: 1000px; background: #1d1740; top: -280px; left: -180px; opacity: 0.8;"></div>
+    <div class="glow" style="width: 820px; height: 820px; background: #16301c; bottom: -300px; right: -160px; opacity: 0.55;"></div>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+
+    <div class="wrap">
+      <div class="kick">AI engineering</div>
+      <h1>Agent memory isn't<br /><i>chat history.</i></h1>
+      <div class="chips">
+        <span class="chip">short-term</span>
+        <span class="chip">long-term</span>
+        <span class="chip">episodic</span>
+        <span class="chip">semantic</span>
+        <span class="chip">procedural</span>
+      </div>
+      <div class="flip">
+        <div class="frow bad"><span class="m">✕</span><span class="t">memory = chat history storage</span></div>
+        <div class="frow good"><span class="m">✓</span><span class="t">memory = <b>structured information</b> for better decisions</span></div>
+      </div>
+    </div>
+    <div class="handle">@VipinAILabs</div>
+  </body>
+</html>

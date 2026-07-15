@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root { --bg: #0b0c10; --bg-2: #16181f; --ink: #f3f5ee; --violet: #8b7bff; --lime: #c6f24e; --red: #ff3b3b; --muted: #8990a0; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      .wrap { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+        background:
+          radial-gradient(circle at 80% 14%, rgba(255,59,59,0.18), transparent 40%),
+          radial-gradient(circle at 18% 90%, rgba(139,123,255,0.24), transparent 44%),
+          var(--bg); }
+      .grain { position: absolute; inset: 0; z-index: 5; opacity: 0.14; mix-blend-mode: overlay;
+        background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1.2px), radial-gradient(rgba(0,0,0,0.18) 1px, transparent 1.2px);
+        background-size: 3px 3px, 5px 5px; }
+      .vignette { position: absolute; inset: 0; z-index: 4; background: radial-gradient(ellipse at center, transparent 46%, rgba(0,0,0,0.64) 100%); }
+      .content { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); z-index: 6;
+        display: flex; flex-direction: column; align-items: center; text-align: center; gap: 42px; padding: 0 80px; }
+      .kick { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 38px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--violet); }
+      .rag { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 340px; color: var(--violet); line-height: 0.8; letter-spacing: -0.03em; }
+      .title { font-family: "Space Grotesk", sans-serif; font-weight: 700; line-height: 0.94; letter-spacing: -0.02em; color: var(--ink); font-size: 116px; }
+      .title .r { color: var(--red); }
+      .sub { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 58px; color: var(--ink); }
+      .sub .a { color: var(--lime); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="vignette"></div>
+      <div class="grain"></div>
+      <div class="content">
+        <div class="kick">AI · in 45s</div>
+        <div class="title">Why AI<br /><span class="r">LIES</span> 🤥</div>
+        <div class="rag">RAG</div>
+        <div class="sub">Give AI the <span class="a">book.</span></div>
+      </div>
+    </div>
+  </body>
+</html>

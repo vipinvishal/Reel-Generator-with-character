@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root { --bg: #0d0e14; --bg-2: #16181f; --ink: #f3f5ee; --accent: #b8f038; --violet: #8b7bff; --muted: #8990a0; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      .wrap {
+        position: relative; width: 1080px; height: 1920px; overflow: hidden;
+        background:
+          radial-gradient(circle at 82% 14%, rgba(184,240,56,0.20), transparent 42%),
+          radial-gradient(circle at 14% 90%, rgba(139,123,255,0.22), transparent 44%),
+          var(--bg);
+      }
+      .grain { position: absolute; inset: 0; z-index: 5; opacity: 0.14; mix-blend-mode: overlay;
+        background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1.2px), radial-gradient(rgba(0,0,0,0.18) 1px, transparent 1.2px);
+        background-size: 3px 3px, 5px 5px; }
+      .vignette { position: absolute; inset: 0; z-index: 4; background: radial-gradient(ellipse at center, transparent 48%, rgba(0,0,0,0.62) 100%); }
+      .content { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); z-index: 6;
+        display: flex; flex-direction: column; align-items: center; text-align: center; gap: 46px; padding: 0 80px; }
+      .kick { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 38px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--violet); }
+      .loop { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 320px; color: var(--violet); line-height: 0.8; }
+      .title { font-family: "Space Grotesk", sans-serif; font-weight: 700; line-height: 0.92; letter-spacing: -0.02em; color: var(--ink); font-size: 150px; }
+      .title .a { color: var(--accent); }
+      .sub { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 60px; color: var(--ink); }
+      .sub .a { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="vignette"></div>
+      <div class="grain"></div>
+      <div class="content">
+        <div class="kick">AI coding agents</div>
+        <div class="loop">↻</div>
+        <div class="title">STOP<br /><span class="a">PROMPTING</span></div>
+        <div class="sub">Engineer the <span class="a">loop</span> instead.</div>
+      </div>
+    </div>
+  </body>
+</html>

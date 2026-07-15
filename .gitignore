@@ -1,0 +1,28 @@
+# ---- environments & caches — never commit ----
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+.hyperframes/
+
+# ---- agent/build scratch ----
+snapshots/
+_*.html
+
+# ---- generated audio ----
+# music_gen*.py is pure numpy with fixed RandomState seeds → byte-identical every
+# run (verified by checksum). ~73MB across 9 folders. Regenerate: ./build.sh
+music.wav
+
+# ---- rendered video ----
+# Regenerate: ./build.sh (agent-memory/ pins hyperframes@0.7.58 and re-verifies
+# size/fps/real-frame-count/audio). ~81MB — and a daily video system would bloat
+# history fast if every re-render committed a new binary blob.
+# NOTE: git therefore does NOT back these up. If you want the published MP4s
+# preserved off-machine, use GitHub Releases or Git LFS, not plain commits.
+*.mp4
+
+# ---- deliberately TRACKED (do not add here) ----
+#   out/*.png      cover art — deliverable, small
+#   okf/vo/*.wav   TTS voiceover — NOT reliably reproducible, unlike music.wav

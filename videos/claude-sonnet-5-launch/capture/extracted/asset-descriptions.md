@@ -1,0 +1,70 @@
+# Asset Descriptions
+
+⚠️  GEMINI_API_KEY not set — descriptions below are catalog-derived (alt text, headings, section context, filename) instead of Vision-generated. To get richer Vision descriptions on the next capture, set GEMINI_API_KEY (or GOOGLE_API_KEY) and re-run.
+
+The `logo-<hash>.svg` filename prefix is a structural hint (DOM said this SVG was inside a `<header>`, home-link `<a>`, or had an aria-label matching the page brand). To pick the actual brand logo without Vision, open the `logo-*` candidates in a previewer or rasterize them with `sharp` before referencing — composing a fake logo ships off-brand in the final video.
+
+- claude-sonnet-5-benchmark-table.jpg — 50KB, claude sonnet 5 benchmark table
+- favicon.ico — 15KB, favicon
+- hero-15.jpg — 57KB, hero 15
+- image.jpg — 85KB, "Introducing Claude Sonnet 5", in: PostDetail-module-scss-module__UQuRMa__heroImage, above fold
+- introducing-claude-sonnet-5.jpg — 97KB, introducing claude sonnet 5
+- logo-09d82869.svg — 9KB, logo 09d82869
+- logo-0eb54af7.svg — 10KB, logo 0eb54af7
+- logo-3beb0fbe.svg — 8KB, logo 3beb0fbe
+- logo-5cef4ebb.svg — 5KB, logo 5cef4ebb
+- logo-602d492d.svg — 3KB, logo 602d492d
+- logo-62424b5d.svg — 3KB, logo 62424b5d
+- logo-b75c34c4.svg — 4KB, logo b75c34c4
+- logo-c85b6c1f.svg — 3KB, logo c85b6c1f
+- logo-e540f6b1.svg — 10KB, logo e540f6b1
+- logo-fe589a0a.svg — 4KB, logo fe589a0a
+- og-image.png — 3265KB, "Introducing Claude Sonnet 5", in: PostDetail-module-scss-module__UQuRMa__heroImage, above fold
+- rates-of-misaligned-behavior-across-clau.jpg — 42KB, rates of misaligned behavior across clau
+- working-with-claude-sonnet-5.jpg — 83KB, working with claude sonnet 5
+- svgs/logo-0088fdf5.svg — logo 0088fdf5
+- svgs/logo-4158bada.svg — logo 4158bada
+- svgs/logo-4b556b67-10.svg — logo 4b556b67 10
+- svgs/logo-4b556b67-2.svg — logo 4b556b67 2
+- svgs/logo-4b556b67-3.svg — logo 4b556b67 3
+- svgs/logo-4b556b67-4.svg — logo 4b556b67 4
+- svgs/logo-4b556b67-5.svg — logo 4b556b67 5
+- svgs/logo-4b556b67-6.svg — logo 4b556b67 6
+- svgs/logo-4b556b67-7.svg — logo 4b556b67 7
+- svgs/logo-4b556b67-8.svg — logo 4b556b67 8
+- svgs/logo-4b556b67-9.svg — logo 4b556b67 9
+- svgs/logo-4b556b67.svg — logo 4b556b67
+- svgs/logo-5540d8e3.svg — logo 5540d8e3
+- svgs/logo-55d63dd6.svg — logo 55d63dd6
+- svgs/svg-04da6d2c.svg — svg 04da6d2c
+- svgs/svg-07fcfdf5.svg — svg 07fcfdf5
+- svgs/svg-24cbd006-2.svg — svg 24cbd006 2
+- svgs/svg-24cbd006-3.svg — svg 24cbd006 3
+- svgs/svg-24cbd006.svg — svg 24cbd006
+- svgs/svg-3f0e22b2.svg — svg 3f0e22b2
+- svgs/svg-4043a726.svg — svg 4043a726
+- svgs/svg-48bbc5c8.svg — svg 48bbc5c8
+- svgs/svg-5540d8e3.svg — svg 5540d8e3
+- svgs/svg-5c6a64e0.svg — svg 5c6a64e0
+- svgs/svg-5fe3a37b-2.svg — svg 5fe3a37b 2
+- svgs/svg-5fe3a37b.svg — svg 5fe3a37b
+- svgs/svg-b84034f1.svg — svg b84034f1
+- fonts/AnthropicMono_Italic_Web-s.p.0a6clcalc57jy.woff2 — font file
+- fonts/AnthropicMono_Roman_Web-s.p.0dvv1q62z~ge1.woff2 — font file
+- fonts/AnthropicSans_Italic_Web-s.p.0nrgm.g8~ach1.woff2 — font file
+- fonts/AnthropicSans_Roman_Web-s.p.0g0iw7wqvowb5.woff2 — font file
+- fonts/AnthropicSerif_Italic_Web-s.p.0gh_wrgthn62t.woff2 — font file
+- fonts/AnthropicSerif_Roman_Web-s.p.0974051x8mlf0.woff2 — font file
+- fonts/Copernicus_Book-s.p.05o-np3qymnod.woff2 — font file
+- fonts/Copernicus_Medium-s.p.0sy5~fr0eyl7z.woff2 — font file
+- fonts/JetBrainsMono_VF-s.p.16iwkfzw7limt.ttf — font file
+- fonts/StyreneA_MediumItalic_Web-s.p.06znirukso.x8.woff2 — font file
+- fonts/StyreneA_Medium_Web-s.p.0nn3owxanef3s.woff2 — font file
+- fonts/StyreneA_RegularItalic_Web-s.p.0h2r1lbzpvtde.woff2 — font file
+- fonts/StyreneA_Regular_Web-s.p.142iitxco7zvn.woff2 — font file
+- fonts/StyreneB_Medium_Web-s.p.09njtiix1t5ud.woff2 — font file
+- fonts/StyreneB_Regular_Web-s.p.0judbpsl6eyx2.woff2 — font file
+- fonts/TiemposText_Medium-s.p.0~u0~bacwkeeb.woff2 — font file
+- fonts/TiemposText_MediumItalic-s.p.0ijezcyebrwsd.woff2 — font file
+- fonts/TiemposText_Regular-s.p.0w24c-~q~094g.woff2 — font file
+- fonts/TiemposText_RegularItalic-s.p.0rf70lcidbxth.woff2 — font file

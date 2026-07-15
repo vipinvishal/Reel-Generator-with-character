@@ -1,0 +1,132 @@
+{
+  "provider": "auto",
+  "speed": 1,
+  "lines": [
+    {
+      "id": "01",
+      "text": "Two days ago, Anthropic shipped a model that wasn't supposed to win. On real knowledge work — GDPval — Sonnet 5 scored 1618. Opus 4.8, their own flagship, scored 1615. The cheaper model just won."
+    },
+    {
+      "id": "02",
+      "text": "And it costs less than half as much. Nobody saw this coming — from a Sonnet."
+    },
+    {
+      "id": "03",
+      "text": "This is Claude Sonnet 5. Anthropic's most agentic Sonnet yet. It plans. It uses tools — browsers, terminals. It runs on its own."
+    },
+    {
+      "id": "04",
+      "text": "For developers, the agentic era actually started with Sonnet. 3.5, 3.6, 3.7 — those were the first models that showed real skill at coding and tool use."
+    },
+    {
+      "id": "05",
+      "text": "Then the biggest agentic gains started going to Opus instead. Sonnet fell behind. Sonnet 5 closes that gap — while staying priced like Sonnet, not Opus."
+    },
+    {
+      "id": "06",
+      "text": "These aren't toy benchmarks. SWE-bench Pro throws real, unresolved GitHub issues at the model — no hints. Terminal-Bench hands it a live shell and a task, no hand-holding."
+    },
+    {
+      "id": "07",
+      "text": "SWE-bench Pro: 63.2%, up from 58 on the last Sonnet. Terminal-Bench: 80.4% — a thirteen-point jump in one generation."
+    },
+    {
+      "id": "08",
+      "text": "Computer use, OSWorld: 81.2%, within three points of Opus. And Humanity's Last Exam is deliberately brutal — expert-level questions across every field. With tools, Sonnet 5 scores 57.4%. Opus scores 57.9. That's not a gap anymore — that's a rounding error."
+    },
+    {
+      "id": "09",
+      "text": "Now plot cost against performance. Sonnet 5 doesn't just beat the last Sonnet — it covers a wider range of the cost-performance curve than Opus itself. At medium effort, it already beats Opus's price for the same result."
+    },
+    {
+      "id": "10",
+      "text": "At max effort, it matches Opus outright. You pick the tradeoff now — not Anthropic."
+    },
+    {
+      "id": "11",
+      "text": "This isn't just a benchmark story."
+    },
+    {
+      "id": "12",
+      "text": "\"We handed Claude Sonnet 5 a two-part job — update account tiers, send a launch announcement — and it finished end to end. That used to stall halfway.\" Senior Engineer, early access partner."
+    },
+    {
+      "id": "13",
+      "text": "\"I asked it to investigate a bug. Unprompted, it wrote a reproducing test, implemented the fix, then confirmed the bug came back without the change. All in one pass.\" Rust Engineer, early access partner."
+    },
+    {
+      "id": "14",
+      "text": "\"We ran it against dozens of our most challenging real pull requests, and it carried each one through to a tested, verified result on its own.\" GM, AI for Business."
+    },
+    {
+      "id": "15",
+      "text": "\"Claude Sonnet 5 gets more done with less. It refuses unsafe requests cleanly and consistently, too.\" Co-founder, Lovable."
+    },
+    {
+      "id": "16",
+      "text": "\"It's at its best on brownfield code — race conditions, hidden tests, the parts nobody wants to touch. It traces a failure to its actual root cause.\" Founding Engineer."
+    },
+    {
+      "id": "17",
+      "text": "\"Claude Sonnet 5 sits on the Pareto frontier for our plaintiff-law tasks. The price-to-performance ratio made the choice to migrate easy.\" Staff ML Engineer, legal AI."
+    },
+    {
+      "id": "18",
+      "text": "\"Claude Sonnet 5 reasons in tighter steps and gets our users to answers noticeably faster. That speed is a difference our customers feel.\" Director of Product, ClickHouse."
+    },
+    {
+      "id": "19",
+      "text": "Let's talk money. Two dollars per million input tokens. Ten per million output. Through August 31st. After that: three and fifteen."
+    },
+    {
+      "id": "20",
+      "text": "Opus 4.8: five dollars input, twenty-five output. Sonnet 5 is less than half the price."
+    },
+    {
+      "id": "21",
+      "text": "One footnote worth knowing: Sonnet 5 uses an updated tokenizer. The same input can map to more tokens now — up to 1.35 times more, depending on content. But the introductory pricing is set so the switch is roughly cost-neutral."
+    },
+    {
+      "id": "22",
+      "text": "Default on Free and Pro. Available on Max, Team, Enterprise. Live in Claude Code and the API — today. No waitlist, no separate SKU: if you already use Claude, you already have it."
+    },
+    {
+      "id": "23",
+      "text": "Rate limits went up too — across Chat, Cowork, Claude Code, and the Platform — so the higher effort levels actually have room to run."
+    },
+    {
+      "id": "24",
+      "text": "Now — the part that doesn't make the highlight reel."
+    },
+    {
+      "id": "25",
+      "text": "Before every release, Anthropic runs an automated behavioral audit — testing for things like deception, and cooperation with misuse, across a huge range of situations."
+    },
+    {
+      "id": "26",
+      "text": "Misaligned-behavior score: 2.53. Better than the last Sonnet's 2.89. Higher than Opus's 2.10. Real progress. Not the safest model Anthropic ships."
+    },
+    {
+      "id": "27",
+      "text": "But on actually building cyberattacks — working exploits — it scores zero. Same as its predecessor. Cyber safeguards on by default, same as Opus."
+    },
+    {
+      "id": "28",
+      "text": "It shipped two days ago. This is day one of what it can do."
+    },
+    {
+      "id": "29",
+      "text": "claude-sonnet-5. In Claude Code, or the API, right now."
+    },
+    {
+      "id": "30",
+      "text": "Claude Sonnet 5. The cheap model that keeps winning."
+    }
+  ],
+  "bgm": {
+    "mode": "retrieve",
+    "query": "The cheap model just beat the expensive one — and it costs less than half as much.",
+    "blob": "The cheap model just beat the expensive one — and it costs less than half as much.",
+    "arc": "Hook (upset) → Lineage → Benchmarks → Cost-Performance → Social Proof → Cost Math → Availability → Honest Limitation (Safety) → CTA"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "_comment": "One object per topic. The daily build rotates through this list by date (or pass a slug to generate.py). Add a new topic = add an object here. Scene types: title, statement, bullets, stat, compare, code, cta.",
+  "topics": [
+    {
+      "slug": "git-github",
+      "accent": "#f05133",
+      "accent2": "#3fb950",
+      "scenes": [
+        { "type": "title", "kicker": "Explained in 60 seconds", "lines": ["GIT", "GITHUB"], "sub": "everything you actually need to know", "badge": "🔖 save this" },
+        { "type": "statement", "kicker": "What is Git?", "head": ["Your project's", "memory."], "sub": "It saves every version of your work — forever.", "icon": "🧠" },
+        { "type": "bullets", "kicker": "Why it matters", "items": ["Track every change", "Undo to any point", "Work in parallel"] },
+        { "type": "statement", "kicker": "Branching", "head": ["Try ideas without", "breaking things."], "sub": "Branch off main, experiment freely, merge when ready.", "icon": "🌿" },
+        { "type": "compare", "left": { "icon": "💻", "title": "Git", "sub": "on your machine" }, "right": { "icon": "☁️", "title": "GitHub", "sub": "in the cloud" } },
+        { "type": "bullets", "kicker": "The daily loop", "items": ["push — send your work up", "pull — get the latest down", "pull request — propose + review"] },
+        { "type": "stat", "kicker": "Where the world builds", "stats": [ { "value": 100, "suffix": "M+", "label": "developers", "color": "#58a6ff" }, { "value": 420, "suffix": "M+", "label": "repositories", "color": "#3fb950" } ] },
+        { "type": "code", "prompt": "$ git init", "caption": ["Now go build", "something."] },
+        { "type": "cta", "badge": "👉 Follow for more dev tips" }
+      ]
+    },
+    {
+      "slug": "what-is-an-api",
+      "accent": "#58a6ff",
+      "accent2": "#a371f7",
+      "scenes": [
+        { "type": "title", "kicker": "60-second guide", "lines": ["WHAT IS", "AN API?"], "sub": "the thing every app secretly relies on", "badge": "🔖 save this" },
+        { "type": "statement", "kicker": "The simple version", "head": ["A waiter for", "your software."], "sub": "It takes your request, fetches what you need, brings it back.", "icon": "🤝" },
+        { "type": "bullets", "kicker": "How it works", "items": ["You send a request", "The server does the work", "You get a response back"] },
+        { "type": "statement", "kicker": "Real example", "head": ["Weather app =", "weather API."], "sub": "Your app never stores the forecast — it just asks for it.", "icon": "🌦️" },
+        { "type": "compare", "left": { "icon": "📱", "title": "Your app", "sub": "asks" }, "right": { "icon": "🗄️", "title": "The API", "sub": "answers" } },
+        { "type": "stat", "kicker": "APIs run the internet", "stats": [ { "value": 200, "suffix": "M+", "label": "public endpoints", "color": "#58a6ff" }, { "value": 90, "suffix": "%", "label": "of apps use them", "color": "#a371f7" } ] },
+        { "type": "code", "prompt": "GET /weather?city=...", "caption": ["Ask. Receive.", "Repeat."] },
+        { "type": "cta", "badge": "👉 Follow for more dev tips" }
+      ]
+    }
+  ]
+}

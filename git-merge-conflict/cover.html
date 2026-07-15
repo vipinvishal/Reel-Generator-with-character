@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #14121b; --code-bg: #0e0c14; --ink: #f5f2ec;
+        --accent: #f0502e; --danger: #ff3b3b; --warn: #ffb454; --ok: #4ec9a5; --muted: #8a8596;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      .wrap {
+        position: relative; width: 1080px; height: 1920px; overflow: hidden;
+        background:
+          radial-gradient(circle at 80% 12%, rgba(255,59,59,0.30), transparent 42%),
+          radial-gradient(circle at 12% 92%, rgba(240,80,46,0.18), transparent 42%),
+          var(--bg);
+      }
+      .grain {
+        position: absolute; inset: 0; z-index: 5; opacity: 0.14; mix-blend-mode: overlay;
+        background-image:
+          radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1.2px),
+          radial-gradient(rgba(0,0,0,0.18) 1px, transparent 1.2px);
+        background-size: 3px 3px, 5px 5px;
+      }
+      .vignette {
+        position: absolute; inset: 0; z-index: 4;
+        background: radial-gradient(ellipse at center, transparent 48%, rgba(0,0,0,0.6) 100%);
+      }
+      /* keep content in the 1080x1350 grid-safe center */
+      .content {
+        position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+        z-index: 6; display: flex; flex-direction: column; align-items: center;
+        text-align: center; gap: 40px; padding: 0 70px;
+      }
+      .kick {
+        font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 38px;
+        letter-spacing: 0.22em; text-transform: uppercase; color: var(--danger);
+      }
+      .title {
+        font-family: "Space Grotesk", sans-serif; font-weight: 700; line-height: 0.9;
+        letter-spacing: -0.02em; color: var(--ink); font-size: 200px;
+      }
+      .title .d { color: var(--danger); }
+      .code {
+        font-family: "JetBrains Mono", monospace; font-weight: 700; text-align: left;
+        background: var(--code-bg); border: 1px solid rgba(255,255,255,0.1); border-radius: 22px;
+        padding: 44px 50px; font-size: 50px; line-height: 1.5; color: var(--ink); white-space: pre;
+        box-shadow: 0 40px 90px rgba(0,0,0,0.5);
+      }
+      .mk { color: var(--warn); }
+      .cmt { color: var(--muted); }
+      .sub {
+        font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 64px; color: var(--ink);
+      }
+      .sub .ok { color: var(--ok); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="vignette"></div>
+      <div class="grain"></div>
+      <div class="content">
+        <div class="kick">⚠ Git · fix it in 30s</div>
+        <div class="title">MERGE<br /><span class="d">CONFLICT</span></div>
+        <div class="code"><span class="mk">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</span>  <span class="cmt"># you</span>
+<span class="mk">=======</span>
+<span class="mk">&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature</span></div>
+        <div class="sub">Don't panic. <span class="ok">Fix it →</span></div>
+      </div>
+    </div>
+  </body>
+</html>
